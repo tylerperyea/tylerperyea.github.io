@@ -2,7 +2,7 @@
  * 
  * JSChemify - a "pretty okay" basic cheminformatics library written in native javascript.
  * 
- * Version: 0.2.0.1i (2025-11-13)
+ * Version: 0.2.1 (2026-12-22)
  * 
  * Author:  Tyler Peryea (tyler.peryea@gmail.com)
  * 
@@ -232,7 +232,7 @@ var JSChemify={};
 
 JSChemify.Global={
    settings:{
-      useNewRingDetection:true
+      useNewRingDetection:false
    }
 };
 
@@ -458,7 +458,7 @@ JSChemify.LinearRegression=function(){
          nx=[nx];
       }
 	  //make a copy
-	  nx=nx.map(nn=>nn.map(n2=>n2));
+	  nx=nx.map(nn=>nn.map(n2=n2));
 	  
 	  let xrank=ret._x[0].length;
 	  
@@ -1179,9 +1179,9 @@ JSChemify.CONSTANTS={
   
   ELEMENTS:[
   {atomicNumber:0,symbol:"*",mass:0,name:"StarAtom",period:0,group:0,valance:0,smiles:true},
-  {atomicNumber:1,symbol:"H",mass:1.007,name:"Hydrogen",period:1,group:1,valance:1,smiles:false},
-  {atomicNumber:2,symbol:"He",mass:4.002,name:"Helium",period:1,group:18,valance:0},
-  {atomicNumber:3,symbol:"Li",mass:6.941,name:"Lithium",period:2,group:1,valance:1},
+  {atomicNumber:1,symbol:"H",mass:1.008,name:"Hydrogen",period:1,group:1,valance:1,smiles:false},
+  {atomicNumber:2,symbol:"He",mass:4.002602,name:"Helium",period:1,group:18,valance:0},
+  {atomicNumber:3,symbol:"Li",mass:6.94,name:"Lithium",period:2,group:1,valance:1},
   {atomicNumber:4,symbol:"Be",mass:9.012,name:"Beryllium",period:2,group:2,valance:2},
   {atomicNumber:5,symbol:"B",mass:10.811,name:"Boron",period:2,group:13,valance:3,smiles:true},
   {atomicNumber:6,symbol:"C",mass:12.011,name:"Carbon",period:2,group:14,valance:4,smiles:true},
@@ -1194,8 +1194,8 @@ JSChemify.CONSTANTS={
   {atomicNumber:13,symbol:"Al",mass:26.982,name:"Aluminum",period:3,group:13,valance:3},
   {atomicNumber:14,symbol:"Si",mass:28.086,name:"Silicon",period:3,group:14,valance:4},
   {atomicNumber:15,symbol:"P",mass:30.974,name:"Phosphorus",period:3,group:15,valance:5,smiles:true},
-  {atomicNumber:16,symbol:"S",mass:32.065,name:"Sulfur",period:3,group:16,valance:6,smiles:true},
-  {atomicNumber:17,symbol:"Cl",mass:35.453,name:"Chlorine",period:3,group:17,valance:7,smiles:true},
+  {atomicNumber:16,symbol:"S",mass:32.06,name:"Sulfur",period:3,group:16,valance:6,smiles:true},
+  {atomicNumber:17,symbol:"Cl",mass:35.45,name:"Chlorine",period:3,group:17,valance:7,smiles:true},
   {atomicNumber:18,symbol:"Ar",mass:39.948,name:"Argon",period:3,group:18,valance:8},
   {atomicNumber:19,symbol:"K",mass:39.098,name:"Potassium",period:4,group:1,valance:1},
   {atomicNumber:20,symbol:"Ca",mass:40.078,name:"Calcium",period:4,group:2,valance:2},
@@ -1833,6 +1833,7 @@ JSChemify.Atom = function(aaa){
   ret._x=0;
   ret._y=0;
   ret._z=0;
+  ret._extraH=0;
   ret._parity=0; //for these purposes, 
                  //1 means that the constituents, travelling
                  //in entered bond sequence, if CCW, for the first
@@ -1857,6 +1858,7 @@ JSChemify.Atom = function(aaa){
     nat._y=ret._y;
     nat._z=ret._z;
     nat._parity=ret._parity;
+    nat._extraH=ret._extraH;
     return nat;
   };
   ret.setAtomTo=function(a){
@@ -1870,6 +1872,7 @@ JSChemify.Atom = function(aaa){
     ret._y=a._y;
     ret._z=a._z;
     ret._parity=a._parity;
+    ret._extraH=a._extraH;
     return ret;
   };
   
@@ -2353,7 +2356,12 @@ JSChemify.Atom = function(aaa){
   ret.getImplicitHydrogens=function(){
         let expectedBonds=ret.getValance()-(ret.getLonePairs()*2);
         let explicit=ret.getElectronsInExplicitBonds();
-        return Math.max(0,expectedBonds-explicit);
+        return Math.max(0,expectedBonds-explicit) + ret._extraH;
+  };
+  ret.setImplicitHydrogens=function(tar){
+        var start=ret.getImplicitHydrogens();
+        ret._extraH=(tar-start);
+        return ret;
   };
   ret.getAtomsAtDistance=function(d){
       return ret.getParent().getNeighborAtomsAtDistance(ret,d);
@@ -3249,7 +3257,7 @@ JSChemify.Chemical = function(arg){
 	  if(!keys){
 		keys=ret.getPropertyKeys();
 	  }
-      return keys.map(k=>ret.getProperty(k)).map(v=>(v)?v:"");
+      return keys.map(k=>ret.getProperty(k)).map(v=>(v!== undefined)?v:"");
   };
   ret.getPropertyKeys=function(){
       return Object.keys(ret._properties);
@@ -4742,15 +4750,29 @@ JSChemify.Chemical = function(arg){
   };
   
   ret.aromatize=function(){
+    //first need to get the implicit H count
+    let ih=ret.getAtoms()
+       .map(a=>a.getImplicitHydrogens());
+    
     ret.getRings()
        .filter(r=>r.isAromatic())
        .flatMap(r=>r.getBonds())
        .map(b=>b.setBondOrder(4));
+    ret.getAtoms()
+       .map((a,i)=>[a,ih[i]])
+       .filter(t=>t[0].getImplicitHydrogens()!==t[1])
+       .map(t=>{
+         t[0].setImplicitHydrogens(t[1]);
+       });
 
     return ret;
   };
   
   ret.dearomatize=function(){
+    //first need to get the implicit H count
+    let ih=ret.getAtoms()
+       .map(a=>a.getImplicitHydrogens());
+    //this needs some smarter handling for where to put hydrogens
     //TODO implement this better
     let stack=ret.getRings()
                  .filter(r=>r.isAromatic())
@@ -4778,7 +4800,13 @@ JSChemify.Chemical = function(arg){
                 });
       }
     }
-               
+    
+     ret.getAtoms()
+       .map((a,i)=>[a,ih[i]])
+       .filter(t=>t[0].getImplicitHydrogens()!==t[1])
+       .map(t=>{
+         t[0]._extraH=0;
+       });           
            
     return ret;
   };
@@ -5660,6 +5688,7 @@ JSChemify.Chemical = function(arg){
         //"undefined" bond
 
         while(nupdateAtoms.length>0){
+         //console.log("updating atoms:" + nupdateAtoms.length);
          let nupdates=[];
          nupdateAtoms.forEach(at=>{
                at.$allPathsDepthFirst((p)=>{
@@ -5699,6 +5728,12 @@ JSChemify.Chemical = function(arg){
                   bondNetwork[head.bond.getIndexInParent()]=bn;
                });
          });
+         nupdates=JSChemify.Util.distinct(nupdates);
+         if(nupdates.length===nupdateAtoms.length){
+           var missing = nupdates.filter(na=>nupdateAtoms.indexOf(na)<0).length;
+           if(missing===0)nupdates=[];
+           //console.log("nothing new");
+         }
          nupdateAtoms=nupdates;
         }
 
@@ -7180,6 +7215,9 @@ JSChemify.Ring=function(arg){
     return ret._ring[ni];
   }
   ret.dearomatize=function(){
+    //TODO: this is kind of buggy
+    // it doesn't work well for 5 membered rings
+    // or hetero atom cases, especially with 2 N's
     let s=ret.getSize();
     if(s%2===0 || s%2===1){
       let startOrder=1;
@@ -7223,7 +7261,8 @@ JSChemify.Ring=function(arg){
          .reduce((a,b)=>{
             if(a===null)return b;
             if(b===null)return a;
-            if(a.getBonds().length>b.getBonds().length){
+           
+            if(a.getBonds().length + a.getImplicitHydrogens() >b.getBonds().length + b.getImplicitHydrogens() ){
                 return a;
             }
             return b;
@@ -11344,7 +11383,7 @@ M  END`;
       ret.assertEquals(0, cc.getBonds().filter(b=>b.getBondOrder()===4).length);
       ret.assertEquals(8, cc.getBonds().filter(b=>b.getBondOrder()===2).length);
       ret.assertEquals(15, cc.getBonds().filter(b=>b.getBondOrder()===1).length);
-       
+      
   });
   
   
@@ -11790,4 +11829,3 @@ function createXLSXFromTabDelimited(tabDelimitedText, filename = 'data.xlsx', im
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
 }
-
