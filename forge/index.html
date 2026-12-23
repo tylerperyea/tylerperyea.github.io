@@ -100,32 +100,32 @@
 <body>
   <!-- Loading Spinner for Fullscreen Mode -->
   <div class="loading-spinner">
-    <div class="spinner"></div>
-    <div class="loading-text">Loading project...</div>
+	<div class="spinner"></div>
+	<div class="loading-text">Loading project...</div>
   </div>
 
 
   <div id="forgeBridgeBanner" class="forge-bridge-banner" hidden>
-    <button id="forgeBridgeBannerBtn" class="forge-bridge-banner-btn" aria-label="Bridge connections">
+	<button id="forgeBridgeBannerBtn" class="forge-bridge-banner-btn" aria-label="Bridge connections">
       <span id="forgeBridgeBannerDot" class="forge-bridge-banner-dot"></span>
       <span id="forgeBridgeBannerText">🌉 1 bridge active</span>
       <span class="forge-bridge-banner-hint">click for details ▾</span>
-    </button>
-    <!-- Popover drops down from the banner -->
-    <div id="forgeBridgePopover" class="forge-bridge-popover" hidden>
+	</button>
+	<!-- Popover drops down from the banner -->
+	<div id="forgeBridgePopover" class="forge-bridge-popover" hidden>
       <div class="forge-bridge-popover-header">
-        <span>🌉 Bridge Connections</span>
-        <button class="forge-bridge-popover-close" id="forgeBridgePopoverClose" aria-label="Close">✕</button>
+		<span>🌉 Bridge Connections</span>
+		<button class="forge-bridge-popover-close" id="forgeBridgePopoverClose" aria-label="Close">✕</button>
       </div>
       <ul id="forgeBridgePopoverList" class="forge-bridge-popover-list"></ul>
       <div class="forge-bridge-popover-footer">
-        <span style="font-size:0.75em; color:#666;">Session only &mdash; clears on refresh</span>
+		<span style="font-size:0.75em; color:#666;">Session only &mdash; clears on refresh</span>
       </div>
-    </div>
+	</div>
   </div>
 
   <header class="header">
-    <div class="header-left">
+	<div class="header-left">
       <h1>FDA FORGE IDE</h1>
       <a id="versionBadge"
          href="#"
@@ -147,207 +147,207 @@
          onmouseover="this.style.color='#4fc3f7';this.style.borderColor='#4fc3f7';"
          onmouseout="this.style.color='#a9a9a9';this.style.borderColor='#3e3e42';"
       >v1.0.0-preview</a>
-    </div>
+	</div>
 
-    <div class="header-controls" id="forge-header-app">
+	<div class="header-controls" id="forge-header-app">
 
       <!-- Examples dropdown -->
       <div class="forge-dropdown" :class="{ open: isOpen('dd-examples') }" id="dd-examples">
-        <button class="dropdown-trigger secondary" @click.stop="toggleDropdown('dd-examples')" title="Load an example project">
+		<button class="dropdown-trigger secondary" @click.stop="toggleDropdown('dd-examples')" title="Load an example project">
           🧪 Examples ▾
-        </button>
-        <div class="dropdown-menu" id="examplesDropdownMenu">
+		</button>
+		<div class="dropdown-menu" id="examplesDropdownMenu">
           <div class="dropdown-item" style="cursor:default;">
-            <span style="font-size:0.82em; color:#a9a9a9; padding: 2px 0;">
+			<span style="font-size:0.82em; color:#a9a9a9; padding: 2px 0;">
               Loading examples...
-            </span>
+			</span>
           </div>
-        </div>
+		</div>
       </div>
 
       <!-- Import dropdown -->
       <div class="forge-dropdown" :class="{ open: isOpen('dd-import') }" id="dd-import">
-        <button class="dropdown-trigger info" @click.stop="toggleDropdown('dd-import')" title="Import a project">
+		<button class="dropdown-trigger info" @click.stop="toggleDropdown('dd-import')" title="Import a project">
           📥 Import ▾
-        </button>
-        <div class="dropdown-menu">
+		</button>
+		<div class="dropdown-menu">
           <div class="dropdown-item" onclick="pasteProjectFromClipboard(); toggleDropdown('dd-import')">
-            <span class="dropdown-icon">📋</span>
-            <span>
+			<span class="dropdown-icon">📋</span>
+			<span>
               <strong>Paste JSON (Forge in)</strong>
               <small>From clipboard (Ctrl+Shift+V)</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" onclick="openLoadJsonModal(); toggleDropdown('dd-import')">
-            <span class="dropdown-icon">📄</span>
-            <span>
+			<span class="dropdown-icon">📄</span>
+			<span>
               <strong>Load JSON (Forge in)</strong>
               <small>Paste or type forge JSON</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" onclick="selectSingleFileUpload(); toggleDropdown('dd-import')">
-            <span class="dropdown-icon">⬆</span>
-            <span>
+			<span class="dropdown-icon">⬆</span>
+			<span>
               <strong>Upload File</strong>
               <small>Add one file to project root</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" onclick="importFromZip(); toggleDropdown('dd-import')">
-            <span class="dropdown-icon">📦</span>
-            <span>
+			<span class="dropdown-icon">📦</span>
+			<span>
               <strong>Import ZIP</strong>
               <small>Load from a .zip file</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" onclick="toggleDropdown('dd-import'); importFromFolder()">
-            <span class="dropdown-icon">📁</span>
-            <span>
+			<span class="dropdown-icon">📁</span>
+			<span>
               <strong>Import Folder</strong>
               <small>Load a local project folder</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-divider"></div>
           <div class="dropdown-item" onclick="openGitLabModal(); toggleDropdown('dd-import')">
-            <span class="dropdown-icon">🦊</span>
-            <span>
+			<span class="dropdown-icon">🦊</span>
+			<span>
               <strong>Import from Git</strong>
               <small>Fetch repo via API</small>
-            </span>
+			</span>
           </div>
-        </div>
+		</div>
       </div>
 
       <!-- Export dropdown -->
       <div class="forge-dropdown" :class="{ open: isOpen('dd-export') }" id="dd-export">
-        <button class="dropdown-trigger info" @click.stop="toggleDropdown('dd-export')" title="Export the current project">
+		<button class="dropdown-trigger info" @click.stop="toggleDropdown('dd-export')" title="Export the current project">
           💾 Export ▾
-        </button>
-        <div class="dropdown-menu">
+		</button>
+		<div class="dropdown-menu">
           <div class="dropdown-item" onclick="copyProjectToClipboard(); toggleDropdown('dd-export')">
-            <span class="dropdown-icon">📋</span>
-            <span>
+			<span class="dropdown-icon">📋</span>
+			<span>
               <strong>Copy JSON (Forge out)</strong>
               <small>To clipboard (Ctrl+Shift+C)</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" onclick="downloadProjectJson(); toggleDropdown('dd-export')">
-            <span class="dropdown-icon">💾</span>
-            <span>
+			<span class="dropdown-icon">💾</span>
+			<span>
               <strong>Download JSON</strong>
               <small>Save as .json file</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" onclick="downloadProjectZip(); toggleDropdown('dd-export')">
-            <span class="dropdown-icon">📦</span>
-            <span>
+			<span class="dropdown-icon">📦</span>
+			<span>
               <strong>Download ZIP</strong>
               <small>Save as .zip archive</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-divider"></div>
           <div class="dropdown-item" onclick="ForgeGitPush.openPushModal(); toggleDropdown('dd-export')">
-            <span class="dropdown-icon">🦊</span>
-            <span>
+			<span class="dropdown-icon">🦊</span>
+			<span>
               <strong>Push to Git</strong>
               <small>Commit VFS to a branch &amp; open review</small>
-            </span>
+			</span>
           </div>
-        </div>
+		</div>
       </div>
 
       <!-- Share dropdown -->
       <div class="forge-dropdown" :class="{ open: isOpen('dd-share') }" id="dd-share">
-        <button class="dropdown-trigger success" @click.stop="toggleDropdown('dd-share')" title="Share the current project">
+		<button class="dropdown-trigger success" @click.stop="toggleDropdown('dd-share')" title="Share the current project">
           📤 Share ▾
-        </button>
-        <div class="dropdown-menu">
+		</button>
+		<div class="dropdown-menu">
           <div class="dropdown-item" onclick="shareLongUrl(); toggleDropdown('dd-share')">
-            <span class="dropdown-icon">🔗</span>
-            <span>
+			<span class="dropdown-icon">🔗</span>
+			<span>
               <strong>Long Link</strong>
               <small>Self-contained — nothing uploaded</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" id="shortUrlDropdownItem" hidden onclick="requestShortLink(false); toggleDropdown('dd-share')">
-            <span class="dropdown-icon">⚡</span>
-            <span>
+			<span class="dropdown-icon">⚡</span>
+			<span>
               <strong>Short Link</strong>
               <small>Stored by FORGE — see warning</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" id="managedShareDropdownItem"
                hidden
                onclick="requestShortLink(false); toggleDropdown('dd-share')">
-            <span class="dropdown-icon">⚡</span>
-            <span>
+			<span class="dropdown-icon">⚡</span>
+			<span>
               <strong>Short Link</strong>
               <small>Stored by FORGE — managed share</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-divider"></div>
           <div class="dropdown-item" onclick="shareFullscreenUrl(); toggleDropdown('dd-share')">
-            <span class="dropdown-icon">🖥️</span>
-            <span>
+			<span class="dropdown-icon">🖥️</span>
+			<span>
               <strong>Fullscreen Link</strong>
               <small>Self-contained — opens app directly</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" id="managedFullscreenShareDropdownItem"
                hidden
                onclick="requestShortLink(true); toggleDropdown('dd-share')">
-            <span class="dropdown-icon">⚡🖥️</span>
-            <span>
+			<span class="dropdown-icon">⚡🖥️</span>
+			<span>
               <strong>Short Fullscreen Link</strong>
               <small>Stored by FORGE — opens app directly</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" id="shortFullscreenUrlItem" hidden onclick="shareShortFullscreenUrl(); toggleDropdown('dd-share')">
-            <span class="dropdown-icon">⚡🖥️</span>
-            <span>
+			<span class="dropdown-icon">⚡🖥️</span>
+			<span>
               <strong>Short Fullscreen Link</strong>
               <small>Stored by FORGE — opens app directly</small>
-            </span>
+			</span>
           </div>
-        </div>
+		</div>
       </div>
 
       <!-- Tools dropdown -->
       <div class="forge-dropdown" :class="{ open: isOpen('dd-tools') }" id="dd-tools">
-        <button class="dropdown-trigger secondary" @click.stop="toggleDropdown('dd-tools')" title="FORGE tools and resources">
+		<button class="dropdown-trigger secondary" @click.stop="toggleDropdown('dd-tools')" title="FORGE tools and resources">
           🔧 Tools ▾
-        </button>
-        <div class="dropdown-menu">
+		</button>
+		<div class="dropdown-menu">
           <div class="dropdown-item" onclick="window.open('showcase/index.html', '_blank'); toggleDropdown('dd-tools')">
-            <span class="dropdown-icon">🚀</span>
-            <span>
+			<span class="dropdown-icon">🚀</span>
+			<span>
               <strong>Showcase</strong>
               <small>Browse community projects</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" onclick="window.open('bookmarklets.html', '_blank'); toggleDropdown('dd-tools')">
-            <span class="dropdown-icon">🔖</span>
-            <span>
+			<span class="dropdown-icon">🔖</span>
+			<span>
               <strong>Bookmarklets</strong>
               <small>FDA workflow browser tools</small>
-            </span>
+			</span>
           </div>
           <div class="dropdown-item" onclick="window.open('bookmarklet_maker.html', '_blank'); toggleDropdown('dd-tools')">
-            <span class="dropdown-icon">🛠️</span>
-            <span>
+			<span class="dropdown-icon">🛠️</span>
+			<span>
               <strong>Bookmarklet Maker</strong>
               <small>Encode &amp; decode bookmarklets</small>
-            </span>
+			</span>
           </div>
 
           <div class="dropdown-divider"></div>
           <div class="dropdown-item" onclick="openCliInstallModal(); toggleDropdown('dd-tools')">
-            <span class="dropdown-icon">⬇️</span>
-            <span>
+			<span class="dropdown-icon">⬇️</span>
+			<span>
               <strong>Install CLI</strong>
               <small>forge in / forge out for your terminal</small>
-            </span>
+			</span>
           </div>
-        </div>
+		</div>
       </div>
 
       <div class="header-divider"></div>
@@ -365,7 +365,7 @@
 
       <div class="forge-dropdown current-user-dropdown"
            id="currentUserDropdown">
-        <button id="currentUserBtn"
+		<button id="currentUserBtn"
                 class="help-btn current-user-btn"
                 hidden
                 onclick="currentUserAction(event)"
@@ -374,15 +374,15 @@
                 aria-controls="currentUserMenu"
                 title="Current FORGE user">
           👤 User
-        </button>
+		</button>
 
-        <div class="dropdown-menu"
+		<div class="dropdown-menu"
              id="currentUserMenu"
              role="menu"
              aria-label="Current FORGE user">
           <div class="current-user-menu-summary">
-            <strong id="currentUserMenuEmail">Current identity</strong>
-            <small id="currentUserMenuKind"></small>
+			<strong id="currentUserMenuEmail">Current identity</strong>
+			<small id="currentUserMenuKind"></small>
           </div>
 
           <div class="dropdown-divider"></div>
@@ -392,13 +392,13 @@
                   type="button"
                   role="menuitem"
                   onclick="setAssertedIdentity()">
-            <span class="dropdown-icon">✏️</span>
-            <span>
+			<span class="dropdown-icon">✏️</span>
+			<span>
               <strong id="currentUserChangeIdentityLabel">
                 Change identity
               </strong>
               <small>Use a different asserted email</small>
-            </span>
+			</span>
           </button>
 
           <button id="currentUserRefreshSsoBtn"
@@ -406,11 +406,11 @@
                   type="button"
                   role="menuitem"
                   onclick="refreshAssertedIdentityFromSso()">
-            <span class="dropdown-icon">↻</span>
-            <span>
+			<span class="dropdown-icon">↻</span>
+			<span>
               <strong>Refresh from SSO</strong>
               <small>Re-read the current GSRS whoami identity</small>
-            </span>
+			</span>
           </button>
 
           <button id="currentUserMySharesBtn"
@@ -419,11 +419,11 @@
                   role="menuitem"
                   hidden
                   onclick="openMySharesModal()">
-            <span class="dropdown-icon">S</span>
-            <span>
+			<span class="dropdown-icon">S</span>
+			<span>
               <strong>My Shares</strong>
               <small>See Short Links you own</small>
-            </span>
+			</span>
           </button>
 
           <button id="currentUserAdminBtn"
@@ -432,11 +432,11 @@
                   role="menuitem"
                   hidden
                   onclick="openForgeAdminModal()">
-            <span class="dropdown-icon">A</span>
-            <span>
+			<span class="dropdown-icon">A</span>
+			<span>
               <strong>Administration</strong>
               <small>Manage shares and administrators</small>
-            </span>
+			</span>
           </button>
 
           <button id="currentUserLogoutBtn"
@@ -444,11 +444,11 @@
                   type="button"
                   role="menuitem"
                   onclick="logoutCurrentUser()">
-            <span class="dropdown-icon">↪</span>
-            <span>
+			<span class="dropdown-icon">↪</span>
+			<span>
               <strong>Log out</strong>
               <small>Clear the FORGE identity for this page</small>
-            </span>
+			</span>
           </button>
 
           <div id="currentUserManagedIdentityNote"
@@ -457,25 +457,25 @@
             Sign-in is managed by this deployment. FORGE does not have an
             upstream SSO logout endpoint to call.
           </div>
-        </div>
+		</div>
       </div>
-    </div>
+	</div>
   </header>
 
   <div class="container" role="main">
 
 
-    <div class="preview-panel" id="forge-panels-app">
+	<div class="preview-panel" id="forge-panels-app">
       <div class="tabs">
-        <div class="project-title-container">
+		<div class="project-title-container">
           <input type="text" class="project-title" id="projectTitle" value="untitledProject">
           <button class="regenerate-btn" id="regenerateTitleBtn"
         title="Regenerate project name"
         aria-label="Regenerate project name">🔄</button>
           <span class="project-size-badge"
                 title="Total project file size">{{ projectSizeLabel }}</span>
-        </div>
-        <div class="main-tab-list" role="tablist" aria-label="IDE views">
+		</div>
+		<div class="main-tab-list" role="tablist" aria-label="IDE views">
           <div class="tab" role="tab"
                id="mainTabPreview"
                aria-controls="previewTab"
@@ -522,8 +522,8 @@
                @click="setTab('network')"
                @keydown="onMainTabKeydown($event, 'network')"
                data-tab="network">Network</div>
-        </div>
-        <button id="clearBtn"
+		</div>
+		<button id="clearBtn"
                 class="secondary tabs-clear-btn"
                 title="Clear all project files">🗑️ Clear all Project Files</button>
       </div>
@@ -533,12 +533,12 @@
            role="tabpanel"
            aria-labelledby="mainTabPreview"
            :style="{ display: activeTab === 'preview' ? 'flex' : 'none' }">
-        <div class="preview-tab-wrapper" id="fullscreenContainer">
-        <div class="fullscreen-menu" id="fullscreenMenu">
+		<div class="preview-tab-wrapper" id="fullscreenContainer">
+		<div class="fullscreen-menu" id="fullscreenMenu">
           <button id="exitFullscreenBtn" title="Exit fullscreen (Esc)">Exit</button>
           <button onclick="copyFullscreenUrl()" title="Copy fullscreen share URL" style="margin-left:6px;">🔗 Share</button>
-        </div>
-        <div class="preview-header">
+		</div>
+		<div class="preview-header">
           <button id="previewBackBtn" title="Back in preview" class="secondary preview-action-btn">←</button>
           <button id="previewForwardBtn" title="Forward in preview" class="secondary preview-action-btn">→</button>
           <button id="refreshPreviewBtn" title="Refresh the current preview" class="secondary preview-action-btn">↻</button>
@@ -548,9 +548,9 @@
                   class="secondary preview-action-btn" hidden
                   onclick="this.disabled=true;document.getElementById('managedShareNamedInput').value=getURLParam('namedShare');saveNamedShare().finally(()=>this.disabled=false)">Publish Version</button>
           <div class="forge-dropdown preview-share-dropdown">
-            <button class="secondary preview-action-btn dropdown-trigger"
+			<button class="secondary preview-action-btn dropdown-trigger"
                     onclick="event.stopPropagation();this.parentElement.classList.toggle('open')">Share ▾</button>
-            <div class="dropdown-menu">
+			<div class="dropdown-menu">
               <div class="dropdown-item" id="manageManagedShareBtn" hidden
                    onclick="openManagedShareManageModal();this.closest('.forge-dropdown').classList.remove('open')">⚙ Manage Short Link</div>
               <div class="dropdown-item" id="shareCommentBtn"
@@ -559,7 +559,7 @@
                    onclick="this.closest('.forge-dropdown').classList.remove('open')">🔗 Long Link</div>
               <div class="dropdown-item" id="shareShortUrlBtn" hidden
                    onclick="this.closest('.forge-dropdown').classList.remove('open')">⚡ Short Link</div>
-            </div>
+			</div>
           </div>
           <button id="previewIdentityBtn"
                   class="secondary preview-action-btn"
@@ -567,14 +567,14 @@
                   onclick="setPreviewIdentity()"
                   title="Preview app sign-in identity">👤 App User: Actual</button>
           <button id="fullscreenBtn" title="Fullscreen preview (Esc to exit)">⛶ Fullscreen</button>
-        </div>
-        <div class="preview-surface">
+		</div>
+		<div class="preview-surface">
           <iframe id="previewFrame" class="preview-frame"
             title="FORGE project preview"
             sandbox="allow-scripts allow-forms allow-modals allow-popups-to-escape-sandbox allow-popups allow-downloads allow-pointer-lock allow-presentation"></iframe>
 
           <div id="previewWelcome" class="preview-welcome">
-            <div class="preview-welcome-card">
+			<div class="preview-welcome-card">
               <div class="preview-welcome-mark">FORGE</div>
               <h2>Build something small.</h2>
               <p>
@@ -582,47 +582,47 @@
                 software. Start with a simple example, or create your first file.
               </p>
               <div class="preview-welcome-actions">
-                <button id="welcomeForgeTourBtn">⚒️ Explore FORGE IDE</button>
-                <button id="welcomeCreateFileBtn" class="secondary">＋ Create a file</button>
+				<button id="welcomeForgeTourBtn">⚒️ Explore FORGE IDE</button>
+				<button id="welcomeCreateFileBtn" class="secondary">＋ Create a file</button>
               </div>
               <div class="preview-welcome-hint">
                 Everything in the project stays visible and editable.
                 See what others have made in the
-                <a href="showcase/index.html">FORGE Showcase</a>.
+				<a href="showcase/index.html">FORGE Showcase</a>.
               </div>
-            </div>
+			</div>
           </div>
 
           <div id="previewUnavailable" class="preview-welcome" hidden>
-            <div class="preview-welcome-card">
+			<div class="preview-welcome-card">
               <div class="preview-welcome-mark">SHORT LINK</div>
               <h2 id="previewUnavailableTitle">This Short Link is unavailable.</h2>
               <p id="previewUnavailableMessage">
                 FORGE could not load the shared project.
               </p>
               <div class="preview-welcome-actions">
-                <button onclick="emailForge()">✉️ Email FORGE</button>
-                <button class="secondary"
+				<button onclick="emailForge()">✉️ Email FORGE</button>
+				<button class="secondary"
                         onclick="openForgeReportModal('Expired or unavailable link')">
                   🚩 Report this link
-                </button>
+				</button>
               </div>
               <div id="previewUnavailableHint" class="preview-welcome-hint"></div>
-            </div>
+			</div>
           </div>
-        </div>
-        <!-- Context overlay -->
-        <div v-if="contextVisible && contextMessage" class="context-overlay"
+		</div>
+		<!-- Context overlay -->
+		<div v-if="contextVisible && contextMessage" class="context-overlay"
              :style="{ top: contextPos.top + 'px', left: contextPos.center ? '50%' : (contextPos.left != null ? contextPos.left + 'px' : 'auto'), transform: contextPos.center ? 'translateX(-50%)' : 'none', right: contextPos.center || contextPos.left != null ? 'auto' : contextPos.right + 'px' }">
-            <div class="context-overlay-header" @mousedown="contextDragStart">
-                <span class="context-overlay-title">{{ contextFrom ? contextFrom + ' says' : '📋 Context' }}</span>
-                <button class="context-overlay-close" @click="dismissContext"
+			<div class="context-overlay-header" @mousedown="contextDragStart">
+				<span class="context-overlay-title">{{ contextFrom ? contextFrom + ' says' : '📋 Context' }}</span>
+				<button class="context-overlay-close" @click="dismissContext"
         title="Dismiss"
         aria-label="Dismiss context overlay">✕</button>
-            </div>
-            <div class="context-overlay-body">{{ contextMessage }}</div>
-        </div>
-        </div>
+			</div>
+			<div class="context-overlay-body">{{ contextMessage }}</div>
+		</div>
+		</div>
       </div>
 
       <!-- Console Tab -->
@@ -630,7 +630,7 @@
            role="tabpanel"
            aria-labelledby="mainTabConsole"
            :style="{ display: activeTab === 'console' ? 'flex' : 'none' }">
-        <console-panel
+		<console-panel
             :entries="consoleLogs"
             @clear="clearConsole"
             @copy="copyConsole"
@@ -642,7 +642,7 @@
            role="tabpanel"
            aria-labelledby="mainTabNetwork"
            :style="{ display: activeTab === 'network' ? 'flex' : 'none' }">
-        <network-panel
+		<network-panel
             :entries="networkLogs"
             @clear="clearNetwork"
             @copy="copyNetwork"
@@ -654,9 +654,9 @@
            role="tabpanel"
            aria-labelledby="mainTabFiles"
            :style="{ display: activeTab === 'files' ? 'flex' : 'none' }">
-        <div class="file-editor">
+		<div class="file-editor">
           <div class="file-browser" :class="{ 'is-collapsed': isFileBrowserCollapsed }" :style="{ width: (isFileBrowserCollapsed ? 40 : fileBrowserWidth) + 'px' }">
-            <div
+			<div
               class="file-browser-resize-handle"
               role="separator"
               tabindex="0"
@@ -670,14 +670,14 @@
               @mousedown="startFileBrowserResize"
               @keydown="resizeFileBrowserByKeyboard"
             ></div>
-            <div class="file-browser-header" v-show="!isFileBrowserCollapsed">
+			<div class="file-browser-header" v-show="!isFileBrowserCollapsed">
               <span>Project Files</span>
               <div class="file-browser-header-actions">
-                <details v-if="fileViewMode === 'tree'" class="tree-selection-help">
+				<details v-if="fileViewMode === 'tree'" class="tree-selection-help">
                   <summary title="File selection shortcuts" aria-label="File selection shortcuts">?</summary>
                   <div>Ctrl/Cmd-click toggles items. Shift-click or Shift+arrows selects a range. Space toggles; Escape clears. Ctrl/Cmd+Shift+C copies the selection as Forge JSON.</div>
-                </details>
-                <div class="file-view-toggle">
+				</details>
+				<div class="file-view-toggle">
                   <button
                     class="file-view-toggle-btn"
                     :class="{ active: fileViewMode === 'tree' }"
@@ -697,29 +697,29 @@
                     @click="toggleFileBrowser"
                     title="Collapse file browser"
                     aria-label="Collapse file browser">–</button>
-                </div>
+				</div>
               </div>
-            </div>
-            <div v-show="!isFileBrowserCollapsed" style="padding:8px 10px 0;">
+			</div>
+			<div v-show="!isFileBrowserCollapsed" style="padding:8px 10px 0;">
               <button
                 class="secondary global-search-open-btn"
                 onclick="openGlobalSearch()"
                 title="Search across all project files (Ctrl+Shift+F)"
               >🔍 Search in Files</button>
-            </div>
-            <div class="add-file-container" v-show="!isFileBrowserCollapsed">
+			</div>
+			<div class="add-file-container" v-show="!isFileBrowserCollapsed">
               <div class="add-file-mode-toggle">
-                <button id="addFileModeFileBtn" class="add-mode-btn active" title="Create a new file">📄 File</button>
-                <button id="addFileModeDirBtn" class="add-mode-btn" title="Create a new folder">📁 Folder</button>
-                <button id="uploadFileBtn" class="add-mode-btn" title="Upload one file to project root">⬆ Upload</button>
+				<button id="addFileModeFileBtn" class="add-mode-btn active" title="Create a new file">📄 File</button>
+				<button id="addFileModeDirBtn" class="add-mode-btn" title="Create a new folder">📁 Folder</button>
+				<button id="uploadFileBtn" class="add-mode-btn" title="Upload one file to project root">⬆ Upload</button>
               </div>
               <div class="add-file-input-row">
-                <input type="text" id="addFileInput" class="add-file-input" placeholder="/path/to/file.html">
-                <button id="addFileBtn" class="add-file-btn success"
+				<input type="text" id="addFileInput" class="add-file-input" placeholder="/path/to/file.html">
+				<button id="addFileBtn" class="add-file-btn success"
                         aria-label="Create file or folder">+</button>
               </div>
-            </div>
-            <div class="file-browser-list" id="fileBrowserList" v-show="!isFileBrowserCollapsed">
+			</div>
+			<div class="file-browser-list" id="fileBrowserList" v-show="!isFileBrowserCollapsed">
 
               <forge-file-tree
                 v-if="fileViewMode === 'tree'"
@@ -739,62 +739,62 @@
                 @open-settings="onFileOpenSettings"
                 @move="onFileMove"
               ></forge-file-list>
-            </div>
-            <div class="file-browser-collapsed-rail" v-show="isFileBrowserCollapsed">
+			</div>
+			<div class="file-browser-collapsed-rail" v-show="isFileBrowserCollapsed">
               <button class="file-browser-toggle-btn" @click="toggleFileBrowser" title="Restore file explorer" aria-label="Restore file explorer">+</button>
 
               <span class="file-browser-collapsed-label">File Explorer</span>
-            </div>
+			</div>
           </div>
           <div class="editor-container"
                id="editorWorkspace"
                role="tabpanel"
                :aria-label="activeTabPath ? 'Editor for ' + activeTabPath : 'File editor'">
 
-            <editor-tab-bar
+			<editor-tab-bar
               :tabs="openTabs"
               :active-tab-path="activeTabPath"
               @switch="onTabSwitch"
               @close="onTabClose"
             ></editor-tab-bar>
-            <div class="editor-header">
+			<div class="editor-header">
               <span class="editor-filename" id="editorFilename">No file selected</span>
               <div class="editor-actions">
-                <button id="deleteFileBtn" class="danger" hidden title="Delete this file">🗑️ Delete</button>
-                <button id="saveFileBtn" hidden title="Save file (Ctrl+S)">💾 Save</button>
-                <button id="downloadFileBtn" :hidden="!activeTabPath" title="Download this file">Download</button>
-                <button id="rerunBtn" hidden title="Save and re-run preview (Ctrl+R)">▶️ Re-run</button>
+				<button id="deleteFileBtn" class="danger" hidden title="Delete this file">🗑️ Delete</button>
+				<button id="saveFileBtn" hidden title="Save file (Ctrl+S)">💾 Save</button>
+				<button id="downloadFileBtn" :hidden="!activeTabPath" title="Download this file">Download</button>
+				<button id="rerunBtn" hidden title="Save and re-run preview (Ctrl+R)">▶️ Re-run</button>
               </div>
-            </div>
-            <!-- In-file Search Bar -->
-            <div class="editor-search-bar" id="editorSearchBar">
+			</div>
+			<!-- In-file Search Bar -->
+			<div class="editor-search-bar" id="editorSearchBar">
               <div class="editor-search-row">
-                <button class="editor-search-btn secondary editor-search-toggle"
+				<button class="editor-search-btn secondary editor-search-toggle"
         id="editorSearchToggleReplace"
         title="Toggle Replace (Ctrl+H)"
         aria-label="Toggle replace">▸</button>
-                <input type="text" id="editorSearchInput" class="editor-search-input" placeholder="Find...">
-                <span class="editor-search-count" id="editorSearchCount"></span>
-                <button class="editor-search-btn" id="editorSearchPrev"
+				<input type="text" id="editorSearchInput" class="editor-search-input" placeholder="Find...">
+				<span class="editor-search-count" id="editorSearchCount"></span>
+				<button class="editor-search-btn" id="editorSearchPrev"
         title="Previous match (Shift+Enter)"
         aria-label="Previous match">▲</button>
-                <button class="editor-search-btn" id="editorSearchNext"
+				<button class="editor-search-btn" id="editorSearchNext"
         title="Next match (Enter)"
         aria-label="Next match">▼</button>
-                <button class="editor-search-btn secondary" id="editorSearchClose"
+				<button class="editor-search-btn secondary" id="editorSearchClose"
         title="Close (Escape)"
         aria-label="Close editor search">✕</button>
               </div>
               <div class="editor-search-row editor-replace-row" id="editorReplaceRow">
-                <input type="text" id="editorReplaceInput" class="editor-search-input" placeholder="Replace...">
-                <button class="editor-search-btn" id="editorReplaceOne" title="Replace this match">Replace</button>
-                <button class="editor-search-btn" id="editorReplaceAll" title="Replace all matches">All</button>
+				<input type="text" id="editorReplaceInput" class="editor-search-input" placeholder="Replace...">
+				<button class="editor-search-btn" id="editorReplaceOne" title="Replace this match">Replace</button>
+				<button class="editor-search-btn" id="editorReplaceAll" title="Replace all matches">All</button>
               </div>
-            </div>
-            <div id="editorPlaceholder" class="editor-placeholder">Select a file to edit</div>
-            <textarea id="editorTextarea" class="editor-textarea" hidden></textarea>
+			</div>
+			<div id="editorPlaceholder" class="editor-placeholder">Select a file to edit</div>
+			<textarea id="editorTextarea" class="editor-textarea" hidden></textarea>
           </div>
-        </div>
+		</div>
       </div>
 
       <!-- Project Tab -->
@@ -802,14 +802,14 @@
            role="tabpanel"
            aria-labelledby="mainTabProject"
            :style="{ display: activeTab === 'project' ? 'flex' : 'none' }">
-        <project-settings-panel
+		<project-settings-panel
           :has-project="hasProject"
           :vfs-version="vfsVersion"
         ></project-settings-panel>
       </div>
 
 
-    </div>
+	</div>
   </div>
 
   <div class="status" id="status" role="status" aria-live="polite">
@@ -822,179 +822,179 @@
   <div class="toast-container" id="toastContainer"></div>
 
   <div class="modal-overlay" id="governmentNoticeModal">
-    <div class="modal government-notice-modal">
+	<div class="modal government-notice-modal">
       <div class="modal-header">
-        <h2>U.S. Government Information System</h2>
+		<h2>U.S. Government Information System</h2>
       </div>
       <div class="modal-body">
-        <p>You are accessing a U.S. Government information system, which includes:</p>
-        <ol>
+		<p>You are accessing a U.S. Government information system, which includes:</p>
+		<ol>
           <li>this computer,</li>
           <li>this computer network,</li>
           <li>all computers connected to this network, and</li>
           <li>all devices and storage media attached to this network or to a computer on this network.</li>
-        </ol>
-        <p>This information system is provided for U.S. Government authorized use only.</p>
-        <p>Unauthorized or improper use of this system may result in disciplinary action, as well as civil and criminal penalties.</p>
-        <p>By using this information system, you understand and consent to the following:</p>
-        <ul>
+		</ol>
+		<p>This information system is provided for U.S. Government authorized use only.</p>
+		<p>Unauthorized or improper use of this system may result in disciplinary action, as well as civil and criminal penalties.</p>
+		<p>By using this information system, you understand and consent to the following:</p>
+		<ul>
           <li>You have no reasonable expectation of privacy regarding any communication or data transiting or stored on this information system.</li>
           <li>At any time, and for any lawful Government purpose, the government may monitor, intercept, and search and seize any communication or data transiting or stored on this information system.</li>
           <li>Any communication or data transiting or stored on this information system may be disclosed or used for any lawful Government purpose.</li>
-        </ul>
+		</ul>
       </div>
       <div class="modal-footer">
-        <button class="success" id="governmentNoticeAcknowledgeBtn">
+		<button class="success" id="governmentNoticeAcknowledgeBtn">
           Acknowledge and Continue
-        </button>
+		</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <div class="modal-overlay" id="globalSearchModal">
-    <div class="modal global-search-modal">
+	<div class="modal global-search-modal">
       <div class="modal-header">
-        <h2 id="globalSearchTitle">🔍 Search in Files</h2>
-        <button class="secondary" onclick="closeGlobalSearch()"
+		<h2 id="globalSearchTitle">🔍 Search in Files</h2>
+		<button class="secondary" onclick="closeGlobalSearch()"
                 aria-label="Close search">✕</button>
       </div>
       <div class="modal-body" style="padding:0;">
-        <div class="global-search-input-row">
+		<div class="global-search-input-row">
           <button class="global-search-replace-toggle" id="globalSearchReplaceToggle"
         title="Toggle Replace (Ctrl+Shift+H)"
         aria-label="Toggle replace"
         hidden>▸</button>
           <div class="global-search-input-wrap">
-            <span class="global-search-icon">🔍</span>
-            <input type="text" id="globalSearchInput" class="global-search-input"
+			<span class="global-search-icon">🔍</span>
+			<input type="text" id="globalSearchInput" class="global-search-input"
                   placeholder="Search across all files...">
           </div>
           <label class="global-search-case-toggle" id="globalSearchCaseToggleWrap" title="Match case">
-            <input type="checkbox" id="globalSearchCaseSensitive"> Aa
+			<input type="checkbox" id="globalSearchCaseSensitive"> Aa
           </label>
           <button class="global-search-regex-toggle" id="globalSearchRegexToggle"
         title="Use regular expression — format: /pattern/ or /pattern/flags"
         aria-label="Use regular expression">.*</button>
-        </div>
-        <div class="global-search-replace-row" id="globalSearchReplaceRow">
+		</div>
+		<div class="global-search-replace-row" id="globalSearchReplaceRow">
           <input type="text" id="globalSearchReplaceInput" class="global-search-replace-input" placeholder="Replace...">
           <button class="global-search-replace-btn" id="globalSearchReplaceOneBtn" title="Replace the selected match">Replace</button>
           <button class="global-search-replace-btn" id="globalSearchReplaceAllBtn" title="Replace all matches in all files">Replace All</button>
-        </div>
-        <div class="global-search-summary" id="globalSearchSummary"
+		</div>
+		<div class="global-search-summary" id="globalSearchSummary"
              role="status" aria-live="polite"></div>
-        <div class="global-search-results" id="globalSearchResults"></div>
+		<div class="global-search-results" id="globalSearchResults"></div>
       </div>
-    </div>
+	</div>
   </div>
   <!-- Load JSON Modal -->
   <div class="modal-overlay" id="loadJsonModal">
-    <div class="modal load-json-modal">
+	<div class="modal load-json-modal">
       <div class="modal-header">
-        <h2>📄 Load Project from JSON</h2>
-        <button class="secondary" onclick="closeLoadJsonModal()"
+		<h2>📄 Load Project from JSON</h2>
+		<button class="secondary" onclick="closeLoadJsonModal()"
                 aria-label="Close Load Project dialog">✕</button>
       </div>
       <div class="modal-body">
-        <p style="font-size: 0.85em; color: #949494; margin-bottom: 12px;">
+		<p style="font-size: 0.85em; color: #949494; margin-bottom: 12px;">
           Paste a forge JSON project below, or use
           <span class="shortcut-key">Ctrl+Shift+V</span>
           to load directly from your clipboard without opening this dialog.
-        </p>
-        <textarea id="jsonInput"
+		</p>
+		<textarea id="jsonInput"
           style="width:100%; height:300px; font-family:'Consolas','Monaco',monospace; font-size:0.8em; background:#1e1e1e; color:#d4d4d4; border:1px solid #3e3e42; border-radius:4px; padding:10px; resize:vertical;"
           placeholder='{"title": "myProject", "files": [{"path": "/index.html", "contents": "<!DOCTYPE html>..."}]}'></textarea>
-        <div id="fileList" class="file-list" hidden>
+		<div id="fileList" class="file-list" hidden>
           <strong>Loaded Files:</strong>
           <div id="fileListContent"></div>
-        </div>
+		</div>
       </div>
       <div class="modal-footer">
-        <button class="secondary" onclick="closeLoadJsonModal()">Cancel</button>
-        <button class="success" id="loadBtn">Load Project</button>
+		<button class="secondary" onclick="closeLoadJsonModal()">Cancel</button>
+		<button class="success" id="loadBtn">Load Project</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <div class="modal-overlay" id="gitlabModal">
-    <div class="modal">
+	<div class="modal">
       <div class="modal-header">
-        <h2>📥 Import from Git</h2>
-        <button class="secondary" onclick="closeGitLabModal()"
+		<h2>📥 Import from Git</h2>
+		<button class="secondary" onclick="closeGitLabModal()"
                 aria-label="Close Git import dialog">✕</button>
       </div>
       <div class="modal-body">
-        <div class="form-group">
+		<div class="form-group">
           <label for="gitImportProvider">Provider</label>
           <select id="gitImportProvider" onchange="setGitImportProvider(this.value)">
-            <option value="gitlab">GitLab</option>
-            <option value="github">GitHub</option>
+			<option value="gitlab">GitLab</option>
+			<option value="github">GitHub</option>
           </select>
-        </div>
-        <div class="form-group">
+		</div>
+		<div class="form-group">
           <label for="gitlabUrl">API URL</label>
           <input type="text" id="gitlabUrl" value="https://git.fda.gov" readonly>
           <small>Configured by the FORGE deployment</small>
-        </div>
-        <div class="form-group">
+		</div>
+		<div class="form-group">
           <label for="gitlabToken">Access Token</label>
           <input type="password" id="gitlabToken"
                  placeholder="glpat-xxxxxxxxxxxxx"
                  required aria-required="true">
           <div class="checkbox-group">
-            <input type="checkbox" id="saveToken">
-            <label for="saveToken" class="checkbox-label">Save token in browser (localStorage)</label>
+			<input type="checkbox" id="saveToken">
+			<label for="saveToken" class="checkbox-label">Save token in browser (localStorage)</label>
           </div>
           <small>Token needs repository read access</small>
-        </div>
-        <div class="form-group">
+		</div>
+		<div class="form-group">
           <label for="gitlabProject">Repository</label>
           <div class="gitlab-project-input-row">
-            <input type="text" id="gitlabProject"
+			<input type="text" id="gitlabProject"
                    placeholder="owner/repository or project ID"
                    required aria-required="true">
-            <button type="button" class="secondary gitlab-browse-btn"
+			<button type="button" class="secondary gitlab-browse-btn"
                     id="gitlabBrowseProjectsBtn" aria-expanded="false"
                     aria-controls="gitlabProjectBrowser">
               Browse projects
-            </button>
+			</button>
           </div>
           <small>Enter a project manually or browse repositories available to your token.</small>
-        </div>
+		</div>
 
-        <div id="gitlabProjectBrowser" class="gitlab-project-browser" hidden>
+		<div id="gitlabProjectBrowser" class="gitlab-project-browser" hidden>
           <div id="gitlabRecentProjects" class="gitlab-recent-projects" hidden></div>
 
           <div class="gitlab-project-search-row">
-            <input type="search" id="gitlabProjectSearch"
+			<input type="search" id="gitlabProjectSearch"
                    placeholder="Search repositories…"
                    aria-label="Search repositories">
-            <button type="button" class="secondary" id="gitlabProjectSearchBtn">Search</button>
+			<button type="button" class="secondary" id="gitlabProjectSearchBtn">Search</button>
           </div>
 
           <div id="gitlabProjectResults" class="gitlab-project-results"
                role="listbox" aria-label="Repositories"></div>
 
           <div id="gitlabProjectPagination" class="gitlab-project-pagination" hidden>
-            <button type="button" class="secondary" id="gitlabProjectPrevBtn">← Prev</button>
-            <span id="gitlabProjectPageLabel"></span>
-            <button type="button" class="secondary" id="gitlabProjectNextBtn">Next →</button>
+			<button type="button" class="secondary" id="gitlabProjectPrevBtn">← Prev</button>
+			<span id="gitlabProjectPageLabel"></span>
+			<button type="button" class="secondary" id="gitlabProjectNextBtn">Next →</button>
           </div>
 
           <div id="gitlabProjectBrowseStatus" class="gitlab-project-browse-status"
                role="status" aria-live="polite"></div>
-        </div>
+		</div>
 
-        <div class="form-group">
+		<div class="form-group">
           <label for="gitlabBranch">Branch (optional)</label>
           <div class="git-branch-combobox">
-            <input type="text" id="gitlabBranch" placeholder="main"
+			<input type="text" id="gitlabBranch" placeholder="main"
                    autocomplete="off"
                    role="combobox"
                    aria-autocomplete="list"
                    aria-expanded="false"
                    aria-controls="gitlabBranchOptions">
-            <div id="gitlabBranchOptions"
+			<div id="gitlabBranchOptions"
                  class="git-branch-options"
                  role="listbox"
                  aria-label="Available repository branches"
@@ -1003,35 +1003,35 @@
           <small id="gitlabBranchStatus" role="status" aria-live="polite">
             Select a repository to load branches, or enter one manually.
           </small>
-        </div>
+		</div>
 
-        <div id="importProgress" role="status" aria-live="polite"></div>
+		<div id="importProgress" role="status" aria-live="polite"></div>
       </div>
       <div class="modal-footer">
-        <button class="secondary" onclick="closeGitLabModal()">Cancel</button>
-        <button class="success" id="gitImportBtn" onclick="importFromGitLab()">Import</button>
+		<button class="secondary" onclick="closeGitLabModal()">Cancel</button>
+		<button class="success" id="gitImportBtn" onclick="importFromGitLab()">Import</button>
       </div>
-    </div>
+	</div>
   </div>
 
 
   <div class="modal-overlay" id="shortUrlWarningModal">
-    <div class="modal unsaved-modal">
+	<div class="modal unsaved-modal">
       <div class="modal-header">
-        <h2>⚡ Short Link — Privacy Notice</h2>
+		<h2>⚡ Short Link — Privacy Notice</h2>
       </div>
       <div class="modal-body">
-        <p style="line-height:1.6;">
+		<p style="line-height:1.6;">
           Creating a Short Link uploads a compressed copy of your <strong>entire project's source code</strong>
           to the FORGE server, where it is stored and accessible to anyone with the link.
-        </p>
-        <p style="margin-top: 12px; line-height:1.6; color: #f48771;">
+		</p>
+		<p style="margin-top: 12px; line-height:1.6; color: #f48771;">
           ⚠️ <strong>Do not use Short Link if your project contains sensitive information</strong>
           such as API keys, passwords, internal data, PII, or proprietary code.
           Use the Long Link option instead — it stores nothing on the server.
-        </p>
+		</p>
 
-        <div
+		<div
           class="form-group short-url-expiration-group"
           id="shortUrlExpirationGroup"
           hidden
@@ -1042,7 +1042,7 @@
             id="shortUrlExpirationInput"
           >
           <label style="margin-top:8px;">
-            <input
+			<input
               type="checkbox"
               id="shortUrlNeverExpires"
               style="width:auto;"
@@ -1052,9 +1052,9 @@
           <div class="info-text" style="margin-top:6px;">
             The default expiration is preselected.
           </div>
-        </div>
+		</div>
 
-        <div class="form-group" id="shortUrlNamedGroup" hidden>
+		<div class="form-group" id="shortUrlNamedGroup" hidden>
           <label for="shortUrlNamedInput">Stable name (optional)</label>
           <input type="text" id="shortUrlNamedInput" maxlength="64"
                  placeholder="my_cool_app">
@@ -1062,86 +1062,86 @@
             A stable name keeps the same URL when you publish newer versions.
             This browser profile keeps the private key required to update it.
           </div>
-        </div>
+		</div>
 
       </div>
       <div class="modal-footer">
-        <button class="secondary" id="shortUrlWarningCancelBtn">Cancel</button>
-        <button class="warning" id="shortUrlWarningConfirmBtn">I understand — Create Short Link</button>
+		<button class="secondary" id="shortUrlWarningCancelBtn">Cancel</button>
+		<button class="warning" id="shortUrlWarningConfirmBtn">I understand — Create Short Link</button>
       </div>
-    </div>
+	</div>
   </div>
 
 
   <div class="modal-overlay" id="mySharesModal">
-    <div class="modal">
+	<div class="modal">
       <div class="modal-header">
-        <h2>My Shares</h2>
-        <button class="secondary"
+		<h2>My Shares</h2>
+		<button class="secondary"
                 onclick="closeMySharesModal()"
                 aria-label="Close My Shares dialog">X</button>
       </div>
       <div class="modal-body">
-        <p class="info-text" style="margin-top:0;">
+		<p class="info-text" style="margin-top:0;">
           Managed Short Links owned by your authenticated FORGE identity.
-        </p>
-        <div id="mySharesList" aria-live="polite">
+		</p>
+		<div id="mySharesList" aria-live="polite">
           Loading...
-        </div>
+		</div>
       </div>
       <div class="modal-footer">
-        <button class="secondary"
+		<button class="secondary"
                 id="mySharesRefreshBtn"
                 onclick="refreshMyShares()">Refresh</button>
-        <button class="secondary"
+		<button class="secondary"
                 onclick="closeMySharesModal()">Close</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <div class="modal-overlay" id="forgeAdminModal">
-    <div class="modal">
+	<div class="modal">
       <div class="modal-header">
-        <h2>FORGE Administration</h2>
-        <button class="secondary"
+		<h2>FORGE Administration</h2>
+		<button class="secondary"
                 onclick="closeForgeAdminModal()"
                 aria-label="Close FORGE Administration dialog">X</button>
       </div>
       <div class="modal-body">
-        <p class="info-text" style="margin-top:0;">
+		<p class="info-text" style="margin-top:0;">
           Administrative actions are authorized by the server and recorded
           independently of this browser UI.
-        </p>
+		</p>
 
-        <div class="form-group">
+		<div class="form-group">
           <label for="forgeAdminEmail">Add administrator</label>
           <div style="display:flex; gap:8px;">
-            <input id="forgeAdminEmail"
+			<input id="forgeAdminEmail"
                    type="email"
                    autocomplete="off"
                    placeholder="person@example.gov"
                    style="flex:1;">
-            <button class="secondary"
+			<button class="secondary"
                     type="button"
                     onclick="grantForgeAdmin()">Add</button>
           </div>
-        </div>
+		</div>
 
-        <div style="margin-top:20px;">
+		<div style="margin-top:20px;">
           <strong>Administrators</strong>
           <div id="forgeAdminUsers"
                style="margin-top:8px;"
                aria-live="polite">Loading...</div>
-        </div>
+		</div>
 
-        <div style="margin-top:24px; padding-top:16px; border-top:1px solid #444;">
+		<div style="margin-top:24px; padding-top:16px; border-top:1px solid #444;">
           <strong>Share Policy</strong>
 
           <div class="form-group" style="margin-top:12px;">
-            <label for="forgeAdminDefaultTtlHours">
+			<label for="forgeAdminDefaultTtlHours">
               Default Short Link lifetime (hours)
-            </label>
-            <input id="forgeAdminDefaultTtlHours"
+			</label>
+			<input id="forgeAdminDefaultTtlHours"
                    type="number"
                    min="1"
                    max="8760"
@@ -1149,23 +1149,23 @@
           </div>
 
           <div class="form-group">
-            <label>
+			<label>
               <input id="forgeAdminAllowNeverExpire"
                      type="checkbox"
                      style="width:auto;">
               Allow new shares to never expire
-            </label>
+			</label>
           </div>
 
           <div class="form-group">
-            <label for="forgeAdminSharePolicy">
+			<label for="forgeAdminSharePolicy">
               Managed-share admission policy
-            </label>
-            <select id="forgeAdminSharePolicy">
+			</label>
+			<select id="forgeAdminSharePolicy">
               <option value="apply">Apply immediately</option>
               <option value="review-required">Require review</option>
               <option value="reject">Reject requests</option>
-            </select>
+			</select>
           </div>
 
           <button class="secondary"
@@ -1173,9 +1173,9 @@
                   onclick="saveForgeAdminSettings()">
             Save Share Policy
           </button>
-        </div>
+		</div>
 
-        <div style="margin-top:24px; padding-top:16px; border-top:1px solid #444;">
+		<div style="margin-top:24px; padding-top:16px; border-top:1px solid #444;">
           <strong>Managed Shares</strong>
           <div class="info-text" style="margin-top:4px;">
             Administrators may make a share unavailable or restore a
@@ -1184,25 +1184,25 @@
           <div id="forgeAdminShares"
                style="margin-top:8px;"
                aria-live="polite">Loading...</div>
-        </div>
+		</div>
       </div>
       <div class="modal-footer">
-        <button class="secondary"
+		<button class="secondary"
                 id="forgeAdminRefreshBtn"
                 onclick="refreshForgeAdmin()">Refresh</button>
-        <button class="secondary"
+		<button class="secondary"
                 onclick="closeForgeAdminModal()">Close</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <div class="modal-overlay" id="managedShareManageModal">
-    <div class="modal unsaved-modal">
+	<div class="modal unsaved-modal">
       <div class="modal-header">
-        <h2>⚙ Manage Short Link</h2>
+		<h2>⚙ Manage Short Link</h2>
       </div>
       <div class="modal-body">
-        <div class="form-group">
+		<div class="form-group">
           <label for="managedShareManageTitle">Title</label>
           <input
             type="text"
@@ -1214,16 +1214,16 @@
             This changes the managed Short Link metadata only. It does not
             rename or modify the project in the IDE.
           </div>
-        </div>
+		</div>
 
-        <div class="form-group" style="margin-top:16px;">
+		<div class="form-group" style="margin-top:16px;">
           <label for="managedShareManageExpiration">⏳ Expiration</label>
           <input
             type="datetime-local"
             id="managedShareManageExpiration"
           >
           <label style="margin-top:8px;">
-            <input
+			<input
               type="checkbox"
               id="managedShareManageNeverExpires"
               style="width:auto;"
@@ -1233,15 +1233,15 @@
           <div class="info-text" style="margin-top:6px;">
             Expiration changes metadata only.
           </div>
-        </div>
+		</div>
 
-        <div
+		<div
           id="managedShareManageIdentity"
           class="info-text"
           style="margin-top:16px; overflow-wrap:anywhere;"
         ></div>
 
-        <div id="managedShareNamedGroup" class="form-group" style="margin-top:16px;" hidden>
+		<div id="managedShareNamedGroup" class="form-group" style="margin-top:16px;" hidden>
           <label for="managedShareNamedInput">Stable named link</label>
           <input type="text" id="managedShareNamedInput" maxlength="64"
                  placeholder="my_cool_app" oninput="updateNamedSharePreview()">
@@ -1250,15 +1250,15 @@
             the private key stored in this browser profile.
           </div>
           <div style="display:flex; gap:8px; margin-top:8px;">
-            <input type="text" id="managedShareNamedUrl" readonly
+			<input type="text" id="managedShareNamedUrl" readonly
                    style="flex:1;" onclick="this.select()">
-            <button class="secondary" type="button"
+			<button class="secondary" type="button"
                     onclick="copyToClipboard(document.getElementById('managedShareNamedUrl').value)">Copy</button>
           </div>
           <div id="managedShareNamedStatus" class="info-text" style="margin-top:6px;"></div>
-        </div>
+		</div>
 
-        <div
+		<div
           style="margin-top:20px; padding-top:16px; border-top:1px solid #444;"
         >
           <div style="font-weight:600; margin-bottom:6px;">
@@ -1275,236 +1275,236 @@
             id="managedShareManageDeleteBtn"
             onclick="requestManagedShareDeletion()"
           >🗑️ Request deletion</button>
-        </div>
+		</div>
       </div>
       <div class="modal-footer">
-        <button class="secondary" onclick="closeManagedShareManageModal()">Cancel</button>
-        <button class="secondary" id="managedShareManageSaveBtn"
+		<button class="secondary" onclick="closeManagedShareManageModal()">Cancel</button>
+		<button class="secondary" id="managedShareManageSaveBtn"
                 onclick="saveManagedShareMetadata()">Save Metadata</button>
-        <button class="success" id="managedShareNamedBtn"
+		<button class="success" id="managedShareNamedBtn"
                 onclick="saveNamedShare()">Publish Named Share</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <!-- Clipboard Paste Confirmation Modal -->
   <div class="modal-overlay" id="clipboardPasteModal">
-    <div class="modal unsaved-modal">
+	<div class="modal unsaved-modal">
       <div class="modal-header">
-        <h2>📋 Load from Clipboard</h2>
+		<h2>📋 Load from Clipboard</h2>
       </div>
       <div class="modal-body">
-        <p>Your clipboard contains a forge JSON project:</p>
-        <p style="margin-top:8px;">
+		<p>Your clipboard contains a forge JSON project:</p>
+		<p style="margin-top:8px;">
           <strong id="clipboardPasteTitle" style="color:#4fc3f7;"></strong>
-        </p>
-        <p id="clipboardPasteStats" style="margin-top:6px; font-size:0.85em; color:#949494;"></p>
-        <p style="margin-top:12px; color:#949494;">
+		</p>
+		<p id="clipboardPasteStats" style="margin-top:6px; font-size:0.85em; color:#949494;"></p>
+		<p style="margin-top:12px; color:#949494;">
           Merge keeps existing files and overwrites matching paths. Replace clears the current project first.
-        </p>
+		</p>
       </div>
       <div class="modal-footer">
-        <button class="secondary" id="clipboardPasteCancelBtn">Cancel</button>
-        <button class="secondary" id="clipboardPasteMergeBtn">Merge</button>
-        <button class="success" id="clipboardPasteConfirmBtn">Replace</button>
+		<button class="secondary" id="clipboardPasteCancelBtn">Cancel</button>
+		<button class="secondary" id="clipboardPasteMergeBtn">Merge</button>
+		<button class="success" id="clipboardPasteConfirmBtn">Replace</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <!-- Unsaved Changes Modal -->
   <div class="modal-overlay" id="unsavedModal">
-    <div class="modal unsaved-modal">
+	<div class="modal unsaved-modal">
       <div class="modal-header">
-        <h2>⚠️ Unsaved Changes</h2>
+		<h2>⚠️ Unsaved Changes</h2>
       </div>
       <div class="modal-body">
-        <p>You have unsaved changes in <strong id="unsavedFileName"></strong>.</p>
-        <p>What would you like to do?</p>
+		<p>You have unsaved changes in <strong id="unsavedFileName"></strong>.</p>
+		<p>What would you like to do?</p>
       </div>
       <div class="modal-footer">
-        <button class="secondary" id="unsavedCancelBtn">Cancel</button>
-        <button class="danger" id="unsavedDiscardBtn">Discard</button>
-        <button class="success" id="unsavedSaveBtn">Save</button>
+		<button class="secondary" id="unsavedCancelBtn">Cancel</button>
+		<button class="danger" id="unsavedDiscardBtn">Discard</button>
+		<button class="success" id="unsavedSaveBtn">Save</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <!-- CLI Install Modal -->
   <div class="modal-overlay" id="cliInstallModal">
-    <div class="modal cli-install-modal">
+	<div class="modal cli-install-modal">
       <div class="modal-header">
-        <h2>⬇️ Install FORGE CLI</h2>
-        <button class="secondary" onclick="closeCliInstallModal()"
+		<h2>⬇️ Install FORGE CLI</h2>
+		<button class="secondary" onclick="closeCliInstallModal()"
                 aria-label="Close CLI install dialog">✕</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:0.85em; color:#949494; margin-bottom:16px;">
+		<p style="font-size:0.85em; color:#949494; margin-bottom:16px;">
           The FORGE CLI brings <code style="color:#4fc3f7;">forge in</code> and
           <code style="color:#4fc3f7;">forge out</code> to your terminal —
           package any directory to JSON and extract JSON back to files.
           Works on Windows (PowerShell), Mac, Linux, and Git Bash.
-        </p>
-        <div id="cliInstallContainer">
+		</p>
+		<div id="cliInstallContainer">
           <div style="text-align:center; padding:20px; color:#949494;">
             Checking for installers...
           </div>
-        </div>
+		</div>
       </div>
       <div class="modal-footer">
-        <button class="secondary" onclick="closeCliInstallModal()">Close</button>
-        <a href="#"
+		<button class="secondary" onclick="closeCliInstallModal()">Close</button>
+		<a href="#"
            data-forge-repository-link
            target="_blank" class="btn info">
           📦 View Repository
-        </a>
+		</a>
       </div>
-    </div>
+	</div>
   </div>
 
   <!-- Report to FORGE Modal -->
   <div class="modal-overlay" id="forgeReportModal">
-    <div class="modal unsaved-modal">
+	<div class="modal unsaved-modal">
       <div class="modal-header">
-        <h2>🚩 Report to FORGE</h2>
-        <button class="secondary" onclick="closeForgeReportModal()"
+		<h2>🚩 Report to FORGE</h2>
+		<button class="secondary" onclick="closeForgeReportModal()"
                 aria-label="Close report dialog">✕</button>
       </div>
       <div class="modal-body">
-        <p style="margin-top:0;">
+		<p style="margin-top:0;">
           Choose the reason that best describes what you are reporting.
           Your email will include the current FORGE IDE URL and payload hash
           when one is available.
-        </p>
+		</p>
 
-        <div style="display:grid; gap:8px; margin:16px 0;">
+		<div style="display:grid; gap:8px; margin:16px 0;">
           <label>
-            <input type="radio" name="forgeReportReason"
+			<input type="radio" name="forgeReportReason"
                    value="Expired or unavailable link">
             Expired or unavailable link
           </label>
           <label>
-            <input type="radio" name="forgeReportReason"
+			<input type="radio" name="forgeReportReason"
                    value="Broken or misleading project">
             Broken or misleading project
           </label>
           <label>
-            <input type="radio" name="forgeReportReason"
+			<input type="radio" name="forgeReportReason"
                    value="Privacy or security concern">
             Privacy or security concern
           </label>
           <label>
-            <input type="radio" name="forgeReportReason"
+			<input type="radio" name="forgeReportReason"
                    value="Inappropriate content">
             Inappropriate content
           </label>
           <label>
-            <input type="radio" name="forgeReportReason"
+			<input type="radio" name="forgeReportReason"
                    value="Other" checked>
             Other
           </label>
-        </div>
+		</div>
 
-        <label for="forgeReportDetails">Additional details</label>
-        <textarea id="forgeReportDetails"
+		<label for="forgeReportDetails">Additional details</label>
+		<textarea id="forgeReportDetails"
                   rows="5"
                   placeholder="Tell the FORGE team what happened or what you noticed."
                   style="width:100%; box-sizing:border-box; margin-top:6px;"></textarea>
       </div>
       <div class="modal-footer">
-        <button class="secondary" onclick="closeForgeReportModal()">Cancel</button>
-        <button id="forgeReportEmailBtn" onclick="sendForgeReportEmail()">
+		<button class="secondary" onclick="closeForgeReportModal()">Cancel</button>
+		<button id="forgeReportEmailBtn" onclick="sendForgeReportEmail()">
           ✉️ Begin email
-        </button>
+		</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <!-- Keyboard Shortcuts Help Modal -->
   <div class="modal-overlay" id="shortcutsModal">
-    <div class="modal shortcuts-modal">
+	<div class="modal shortcuts-modal">
       <div class="modal-header">
-        <h2>⌨️ Keyboard Shortcuts</h2>
-        <button class="secondary" onclick="closeShortcutsModal()"
+		<h2>⌨️ Keyboard Shortcuts</h2>
+		<button class="secondary" onclick="closeShortcutsModal()"
                 aria-label="Close keyboard shortcuts dialog">✕</button>
       </div>
       <div class="modal-body">
-        <ul class="shortcuts-list">
+		<ul class="shortcuts-list">
           <li>
-            <span class="shortcut-desc">Save current file</span>
-            <span class="shortcut-key">Ctrl+S</span>
+			<span class="shortcut-desc">Save current file</span>
+			<span class="shortcut-key">Ctrl+S</span>
           </li>
           <li>
-            <span class="shortcut-desc">Re-run preview</span>
-            <span class="shortcut-key">Ctrl+R</span>
+			<span class="shortcut-desc">Re-run preview</span>
+			<span class="shortcut-key">Ctrl+R</span>
           </li>
           <li>
-            <span class="shortcut-desc">Forge out project or tree selection as JSON</span>
-            <span class="shortcut-key">Ctrl+Shift+C</span>
+			<span class="shortcut-desc">Forge out project or tree selection as JSON</span>
+			<span class="shortcut-key">Ctrl+Shift+C</span>
           </li>
           <li>
-            <span class="shortcut-desc">Forge in project JSON from clipboard</span>
-            <span class="shortcut-key">Ctrl+Shift+V</span>
+			<span class="shortcut-desc">Forge in project JSON from clipboard</span>
+			<span class="shortcut-key">Ctrl+Shift+V</span>
           </li>
           <li>
-            <span class="shortcut-desc">Switch to Preview tab</span>
-            <span class="shortcut-key">Ctrl+1</span>
+			<span class="shortcut-desc">Switch to Preview tab</span>
+			<span class="shortcut-key">Ctrl+1</span>
           </li>
           <li>
-            <span class="shortcut-desc">Switch to Files tab</span>
-            <span class="shortcut-key">Ctrl+2</span>
+			<span class="shortcut-desc">Switch to Files tab</span>
+			<span class="shortcut-key">Ctrl+2</span>
           </li>
           <li>
-            <span class="shortcut-desc">Exit fullscreen</span>
-            <span class="shortcut-key">Esc</span>
+			<span class="shortcut-desc">Exit fullscreen</span>
+			<span class="shortcut-key">Esc</span>
           </li>
           <li>
-            <span class="shortcut-desc">Close open dialog</span>
-            <span class="shortcut-key">Esc</span>
+			<span class="shortcut-desc">Close open dialog</span>
+			<span class="shortcut-key">Esc</span>
           </li>
           <li>
-            <span class="shortcut-desc">Leave code editor</span>
-            <span class="shortcut-key">Esc, then Tab</span>
+			<span class="shortcut-desc">Leave code editor</span>
+			<span class="shortcut-key">Esc, then Tab</span>
           </li>
           <li>
-            <span class="shortcut-desc">Search in current file</span>
-            <span class="shortcut-key">Ctrl+F</span>
+			<span class="shortcut-desc">Search in current file</span>
+			<span class="shortcut-key">Ctrl+F</span>
           </li>
           <li>
-            <span class="shortcut-desc">Search and replace in current file</span>
-            <span class="shortcut-key">Ctrl+H</span>
+			<span class="shortcut-desc">Search and replace in current file</span>
+			<span class="shortcut-key">Ctrl+H</span>
           </li>
           <li>
-            <span class="shortcut-desc">Search in all files</span>
-            <span class="shortcut-key">Ctrl+Shift+F</span>
+			<span class="shortcut-desc">Search in all files</span>
+			<span class="shortcut-key">Ctrl+Shift+F</span>
           </li>
           <li>
-            <span class="shortcut-desc">Search and replace in all files</span>
-            <span class="shortcut-key">Ctrl+Shift+H</span>
+			<span class="shortcut-desc">Search and replace in all files</span>
+			<span class="shortcut-key">Ctrl+Shift+H</span>
           </li>
           <li>
-            <span class="shortcut-desc">Go to file</span>
-            <span class="shortcut-key">Ctrl+Shift+P</span>
+			<span class="shortcut-desc">Go to file</span>
+			<span class="shortcut-key">Ctrl+Shift+P</span>
           </li>
-        </ul>
+		</ul>
       </div>
       <div class="modal-footer">
-        <button class="secondary" onclick="closeShortcutsModal()">Close</button>
+		<button class="secondary" onclick="closeShortcutsModal()">Close</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <!-- GitLab Push Modal -->
   <div class="modal-overlay" id="gitlabPushModal">
-    <div class="modal gitlab-push-modal">
+	<div class="modal gitlab-push-modal">
       <div class="modal-header">
-        <h2>📤 Push to Git</h2>
-        <button class="secondary" onclick="ForgeGitPush.closePushModal()"
+		<h2>📤 Push to Git</h2>
+		<button class="secondary" onclick="ForgeGitPush.closePushModal()"
                 aria-label="Close Git push dialog">✕</button>
       </div>
 
       <!-- Tab bar -->
       <div class="push-tab-bar" role="tablist" aria-label="Git push views">
-        <button id="pushTabPush"
+		<button id="pushTabPush"
                 class="push-tab active"
                 role="tab"
                 aria-selected="true"
@@ -1513,7 +1513,7 @@
                 data-push-tab="push"
                 onclick="ForgeGitPush.showTab('push')"
                 onkeydown="ForgeGitPush.onTabKeydown(event)">⚙️ Settings</button>
-        <button id="pushTabPreview"
+		<button id="pushTabPreview"
                 class="push-tab"
                 role="tab"
                 aria-selected="false"
@@ -1522,7 +1522,7 @@
                 data-push-tab="preview"
                 onclick="ForgeGitPush.previewChanges()"
                 onkeydown="ForgeGitPush.onTabKeydown(event)">🔍 Preview Changes</button>
-        <button id="pushTabLog"
+		<button id="pushTabLog"
                 class="push-tab"
                 role="tab"
                 aria-selected="false"
@@ -1539,48 +1539,48 @@
            role="tabpanel"
            aria-labelledby="pushTabPush">
 
-        <div class="form-group">
+		<div class="form-group">
           <label for="pushGitProvider">Provider</label>
           <select id="pushGitProvider" onchange="ForgeGitPush.setProvider(this.value)">
-            <option value="gitlab">GitLab</option>
-            <option value="github">GitHub</option>
+			<option value="gitlab">GitLab</option>
+			<option value="github">GitHub</option>
           </select>
-        </div>
-        <div class="form-group">
+		</div>
+		<div class="form-group">
           <label for="pushGitlabUrl">API URL</label>
           <input type="text" id="pushGitlabUrl" value="https://git.fda.gov" readonly>
-        </div>
-        <div class="form-group">
+		</div>
+		<div class="form-group">
           <label for="pushGitlabToken">Access Token</label>
           <input type="password" id="pushGitlabToken" placeholder="Access token">
           <div class="checkbox-group">
-            <input type="checkbox" id="pushSaveToken">
-            <label for="pushSaveToken" class="checkbox-label">Save token in browser (localStorage)</label>
+			<input type="checkbox" id="pushSaveToken">
+			<label for="pushSaveToken" class="checkbox-label">Save token in browser (localStorage)</label>
           </div>
-        </div>
-        <div class="form-group">
+		</div>
+		<div class="form-group">
           <label for="pushGitlabProject">Repository</label>
           <div class="gitlab-project-input-row">
-            <input type="text" id="pushGitlabProject"
+			<input type="text" id="pushGitlabProject"
                    placeholder="owner/repository or project ID">
-            <button type="button" class="secondary gitlab-browse-btn"
+			<button type="button" class="secondary gitlab-browse-btn"
                     id="pushGitlabBrowseProjectsBtn"
                     aria-expanded="false"
                     aria-controls="pushGitlabProjectBrowser"
                     onclick="ForgeGitPush.toggleProjectBrowser()">
               Browse projects
-            </button>
+			</button>
           </div>
           <small>Enter a project manually or browse repositories available to your token.</small>
 
           <div id="pushGitlabProjectBrowser"
                class="gitlab-project-browser"
                hidden>
-            <div id="pushGitlabRecentProjects"
+			<div id="pushGitlabRecentProjects"
                  class="gitlab-recent-projects"
                  hidden></div>
 
-            <div class="gitlab-project-search-row">
+			<div class="gitlab-project-search-row">
               <input type="search"
                      id="pushGitlabProjectSearch"
                      placeholder="Search repositories..."
@@ -1592,14 +1592,14 @@
                       onclick="ForgeGitPush.searchProjects()">
                 Search
               </button>
-            </div>
+			</div>
 
-            <div id="pushGitlabProjectResults"
+			<div id="pushGitlabProjectResults"
                  class="gitlab-project-results"
                  role="listbox"
                  aria-label="Repositories for push"></div>
 
-            <div id="pushGitlabProjectPagination"
+			<div id="pushGitlabProjectPagination"
                  class="gitlab-project-pagination"
                  hidden>
               <button type="button"
@@ -1615,79 +1615,79 @@
                       onclick="ForgeGitPush.nextProjectPage()">
                 Next →
               </button>
-            </div>
+			</div>
 
-            <div id="pushGitlabProjectBrowseStatus"
+			<div id="pushGitlabProjectBrowseStatus"
                  class="gitlab-project-browse-status"
                  role="status"
                  aria-live="polite"></div>
           </div>
-        </div>
+		</div>
 
-        <div class="form-group">
+		<div class="form-group">
           <div class="push-branch-toggle">
-            <label class="push-radio-label">
+			<label class="push-radio-label">
               <input type="radio" name="repositoryMode" id="repositoryModeExisting"
                      value="existing" checked
                      onchange="ForgeGitPush.onRepositoryModeChange()">
               Existing repository
-            </label>
-            <label class="push-radio-label">
+			</label>
+			<label class="push-radio-label">
               <input type="radio" name="repositoryMode" id="repositoryModeNew"
                      value="new"
                      onchange="ForgeGitPush.onRepositoryModeChange()">
               New repository
-            </label>
+			</label>
           </div>
-        </div>
+		</div>
 
-        <div id="pushNewRepositoryFields" hidden>
+		<div id="pushNewRepositoryFields" hidden>
           <div class="push-row">
-            <div class="form-group push-form-field">
+			<div class="form-group push-form-field">
               <label for="pushNewRepositoryName">
                 Repository name <span class="required-marker" aria-hidden="true">*</span>
               </label>
               <input type="text" id="pushNewRepositoryName"
                      placeholder="my-project"
                      required aria-required="true">
-            </div>
-            <div class="form-group push-form-field">
+			</div>
+			<div class="form-group push-form-field">
               <label for="pushNewDefaultBranch">
                 Default branch <span class="required-marker" aria-hidden="true">*</span>
               </label>
               <input type="text" id="pushNewDefaultBranch"
                      value="main" placeholder="main"
                      required aria-required="true">
-            </div>
+			</div>
           </div>
 
           <div class="form-group">
-            <label for="pushNewRepositoryDescription">Description (optional)</label>
-            <textarea id="pushNewRepositoryDescription" rows="2"
+			<label for="pushNewRepositoryDescription">Description (optional)</label>
+			<textarea id="pushNewRepositoryDescription" rows="2"
                       placeholder="What this project does..."></textarea>
           </div>
 
           <div class="push-row">
-            <div class="form-group push-form-field">
+			<div class="form-group push-form-field">
               <label for="pushNewNamespace">Namespace / owner</label>
               <select id="pushNewNamespace">
-                <option value="">Personal namespace (GitLab default)</option>
+				<option value="">Personal namespace (GitLab default)</option>
               </select>
               <button type="button" class="secondary"
                       style="margin-top:6px;"
                       onclick="ForgeGitPush.loadNamespaces()">
                 ↻ Refresh namespaces
               </button>
-            </div>
+			</div>
 
-            <div class="form-group push-form-field">
+			<div class="form-group push-form-field">
               <label for="pushNewVisibility">Visibility</label>
               <select id="pushNewVisibility">
-                <option value="private" selected>Private</option>
-                <option value="internal">Internal</option>
-                <option value="public">Public</option>
+				<option value="private" selected>Private</option>
+				<option value="internal">Internal</option>
+				<option value="public">Public</option>
               </select>
-            </div>
+			</div>
           </div>
 
           <div class="push-warn">
@@ -1696,33 +1696,33 @@
             requested default branch; FORGE then replaces that bootstrap
             content with the current VFS.
           </div>
-        </div>
+		</div>
 
-        <div class="form-group">
+		<div class="form-group">
           <div class="push-branch-toggle">
-            <label class="push-radio-label">
+			<label class="push-radio-label">
               <input type="radio" name="branchMode" id="branchModeNew"
                      value="new" checked
                      onchange="ForgeGitPush.onBranchModeChange()">
               New branch
-            </label>
-            <label class="push-radio-label">
+			</label>
+			<label class="push-radio-label">
               <input type="radio" name="branchMode" id="branchModeExisting"
                      value="existing"
                      onchange="ForgeGitPush.onBranchModeChange()">
               Existing branch
-            </label>
+			</label>
           </div>
           <div id="pushForceWarn" class="push-warn" hidden>
             ⚠️ Pushing to an existing branch appends a new commit.
             All VFS files will be created or updated; no history is rewritten.
           </div>
-        </div>
+		</div>
 
-        <div class="push-row">
+		<div class="push-row">
           <div class="form-group push-form-field">
-            <label for="pushSourceBranch">Source branch (base)</label>
-            <div class="git-branch-combobox">
+			<label for="pushSourceBranch">Source branch (base)</label>
+			<div class="git-branch-combobox">
               <input type="text" id="pushSourceBranch" placeholder="main"
                      autocomplete="off"
                      role="combobox"
@@ -1735,77 +1735,77 @@
                    role="listbox"
                    aria-label="Available repository branches"
                    hidden></div>
-            </div>
-            <small id="pushSourceBranchStatus" role="status" aria-live="polite">
+			</div>
+			<small id="pushSourceBranchStatus" role="status" aria-live="polite">
               Select a repository to load branches, or enter one manually.
-            </small>
+			</small>
           </div>
           <div class="form-group push-form-field">
-            <label for="pushTargetBranch">Target branch</label>
-            <input type="text" id="pushTargetBranch"
+			<label for="pushTargetBranch">Target branch</label>
+			<input type="text" id="pushTargetBranch"
                    oninput="ForgeGitPush.onTargetBranchChange()"
                    placeholder="forge/changes-...">
           </div>
-        </div>
+		</div>
 
-        <div class="form-group">
+		<div class="form-group">
           <label for="pushCommitMessage">
             Commit message <span class="required-marker" aria-hidden="true">*</span>
           </label>
           <textarea id="pushCommitMessage" rows="2"
                     placeholder="feat: update via FORGE IDE"
                     required aria-required="true"></textarea>
-        </div>
+		</div>
 
-        <div class="form-group">
+		<div class="form-group">
           <div class="checkbox-group">
-            <input type="checkbox" id="pushOpenMr" checked
+			<input type="checkbox" id="pushOpenMr" checked
                    onchange="
                      var s=document.getElementById('pushMrFields').style;
                      s.display=this.checked?'block':'none';
                    ">
-            <label for="pushOpenMr" class="checkbox-label">Open Review</label>
+			<label for="pushOpenMr" class="checkbox-label">Open Review</label>
           </div>
-        </div>
+		</div>
 
-        <div id="pushMrFields">
+		<div id="pushMrFields">
           <div class="form-group">
-            <label for="pushMrTitle">Review Title</label>
-            <input type="text" id="pushMrTitle" placeholder="target → source">
+			<label for="pushMrTitle">Review Title</label>
+			<input type="text" id="pushMrTitle" placeholder="target → source">
           </div>
           <div class="form-group">
-            <label for="pushMrDescription">Review Description (optional)</label>
-            <textarea id="pushMrDescription" rows="8"
+			<label for="pushMrDescription">Review Description (optional)</label>
+			<textarea id="pushMrDescription" rows="8"
                       placeholder="## Summary&#10;&#10;What changed and why...&#10;&#10;## Testing&#10;&#10;- [ ] ..."></textarea>
           </div>
-        </div>
+		</div>
 
-        <div class="form-group">
+		<div class="form-group">
           <div class="checkbox-group">
-            <input type="checkbox" id="pushDeleteRemote"
+			<input type="checkbox" id="pushDeleteRemote"
                    onchange="ForgeGitPush.onDeleteRemoteChange()">
-            <label for="pushDeleteRemote" class="checkbox-label">
+			<label for="pushDeleteRemote" class="checkbox-label">
               Delete remote files not present in VFS
-            </label>
+			</label>
           </div>
           <div id="pushDeleteWarn" class="push-warn" hidden>
             ⚠️ Files on the remote branch that are not in your current VFS
             will be deleted in this commit.
           </div>
-        </div>
+		</div>
 
-        <div class="form-group">
+		<div class="form-group">
           <div class="checkbox-group">
-            <input type="checkbox" id="pushIncludeIde">
-            <label for="pushIncludeIde" class="checkbox-label">
+			<input type="checkbox" id="pushIncludeIde">
+			<label for="pushIncludeIde" class="checkbox-label">
               Include IDE metadata files (.forgeconfig, .forgeignore)
-            </label>
+			</label>
           </div>
           <small style="color:#949494; display:block; margin-top:4px;">
             These files are useful if your team uses the FORGE CLI,
             but may clutter repos that don't.
           </small>
-        </div>
+		</div>
 
 
       </div>
@@ -1816,9 +1816,9 @@
            role="tabpanel"
            aria-labelledby="pushTabPreview"
            hidden>
-        <div id="pushPreviewContent" class="push-preview-loading">
+		<div id="pushPreviewContent" class="push-preview-loading">
           Click "🔍 Preview Changes" to compute the diff against the remote branch.
-        </div>
+		</div>
       </div>
 
       <!-- Log pane -->
@@ -1827,36 +1827,36 @@
            role="tabpanel"
            aria-labelledby="pushTabLog"
            hidden>
-        <div id="pushProgress" class="push-progress"
+		<div id="pushProgress" class="push-progress"
              role="status" aria-live="polite"></div>
       </div>
 
       <div class="modal-footer">
-        <button class="secondary" id="pushCloseBtn" onclick="ForgeGitPush.closePushModal()">Cancel</button>
-        <button class="info"    onclick="ForgeGitPush.previewChanges()">Preview =&gt;</button>
-        <button class="success" onclick="ForgeGitPush.pushToGitLab()">Push =&gt;</button>
+		<button class="secondary" id="pushCloseBtn" onclick="ForgeGitPush.closePushModal()">Cancel</button>
+		<button class="info"    onclick="ForgeGitPush.previewChanges()">Preview =&gt;</button>
+		<button class="success" onclick="ForgeGitPush.pushToGitLab()">Push =&gt;</button>
       </div>
-    </div>
+	</div>
   </div>
 
 
   <div class="modal-overlay" id="managedShareGitCredentialModal">
-    <div class="modal">
+	<div class="modal">
       <div class="modal-header">
-        <h2>GitHub Sharing Credential</h2>
-        <button class="secondary"
+		<h2>GitHub Sharing Credential</h2>
+		<button class="secondary"
                 onclick="closeManagedShareGitCredentialModal()"
                 aria-label="Close GitHub sharing credential dialog">✕</button>
       </div>
 
       <div class="modal-body">
-        <p style="margin-top:0;">
+		<p style="margin-top:0;">
           Enter the credential for the configured untrusted GitHub inbox.
           It is used only by this trusted FORGE IDE page and is never added
           to the project, inbox packet, URL, or exported files.
-        </p>
+		</p>
 
-        <div class="form-group">
+		<div class="form-group">
           <label for="managedShareGitCredential">
             GitHub inbox credential
           </label>
@@ -1867,70 +1867,70 @@
                  placeholder="GitHub token"
                  required
                  aria-required="true">
-        </div>
+		</div>
 
-        <div class="form-group">
+		<div class="form-group">
           <div class="checkbox-group">
-            <input type="checkbox" id="managedShareGitRemember">
-            <label for="managedShareGitRemember"
+			<input type="checkbox" id="managedShareGitRemember">
+			<label for="managedShareGitRemember"
                    class="checkbox-label">
               Remember on this browser (localStorage)
-            </label>
+			</label>
           </div>
           <small>
             Leave unchecked to keep the credential in memory only until
             this page is reloaded.
           </small>
-        </div>
+		</div>
 
-        <p style="font-size:0.85em;">
+		<p style="font-size:0.85em;">
           The inbox credential should have authority only over the disposable
           request inbox. It must not be able to publish trusted shares.
-        </p>
+		</p>
       </div>
 
       <div class="modal-footer">
-        <button class="secondary"
+		<button class="secondary"
                 onclick="forgetManagedShareGitCredential()">
           Forget saved credential
-        </button>
-        <button class="secondary"
+		</button>
+		<button class="secondary"
                 onclick="closeManagedShareGitCredentialModal()">
           Cancel
-        </button>
-        <button class="success"
+		</button>
+		<button class="success"
                 onclick="saveManagedShareGitCredential()">
           Use credential
-        </button>
+		</button>
       </div>
-    </div>
+	</div>
   </div>
 
 
   <div class="modal-overlay" id="managedShareAdminModal">
-    <div class="modal">
+	<div class="modal">
       <div class="modal-header">
-        <h2>Git Share Processor</h2>
-        <button class="secondary"
+		<h2>Git Share Processor</h2>
+		<button class="secondary"
                 onclick="closeManagedShareAdminModal()"
                 aria-label="Close Git Share Processor">✕</button>
       </div>
 
       <div class="modal-body">
-        <p style="margin-top:0;">
+		<p style="margin-top:0;">
           Process requests from the configured Git inbox into the trusted
           share repository. This panel appears only when enabled by deployment
           config and opened with <code>?admin=true</code>.
-        </p>
+		</p>
 
-        <p>
+		<p>
           <strong>Work in progress:</strong>
           the processor currently attempts to process every inbox request
           automatically. Configurable accept, reject, and manual-review
           policies have not been implemented yet.
-        </p>
+		</p>
 
-        <div class="form-group">
+		<div class="form-group">
           <label for="managedShareAdminCredential">
             Trusted repository write credential
           </label>
@@ -1939,81 +1939,81 @@
                  autocomplete="off"
                  spellcheck="false"
                  placeholder="GitHub token">
-        </div>
+		</div>
 
-        <div class="form-group">
+		<div class="form-group">
           <div class="checkbox-group">
-            <input type="checkbox" id="managedShareAdminRemember">
-            <label for="managedShareAdminRemember"
+			<input type="checkbox" id="managedShareAdminRemember">
+			<label for="managedShareAdminRemember"
                    class="checkbox-label">
               Remember on this browser (localStorage)
-            </label>
+			</label>
           </div>
           <small>
             This credential is never read from deployment config.
           </small>
-        </div>
+		</div>
 
-        <p id="managedShareAdminStatus"
+		<p id="managedShareAdminStatus"
            role="status"
            aria-live="polite">
           Processor stopped
-        </p>
+		</p>
 
-        <pre id="managedShareAdminLog"
+		<pre id="managedShareAdminLog"
              style="max-height:260px; overflow:auto; white-space:pre-wrap;"></pre>
       </div>
 
       <div class="modal-footer">
-        <button class="secondary"
+		<button class="secondary"
                 onclick="forgetManagedShareAdminCredential()">
           Forget credential
-        </button>
-        <button class="secondary"
+		</button>
+		<button class="secondary"
                 onclick="stopManagedShareAdminPolling()">
           Stop
-        </button>
-        <button class="info"
+		</button>
+		<button class="info"
                 id="managedShareAdminProcessBtn"
                 onclick="processManagedShareAdminInbox()">
           Process now
-        </button>
-        <button class="success"
+		</button>
+		<button class="success"
                 onclick="startManagedShareAdminPolling()">
           Start polling
-        </button>
+		</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <!-- Move File or Folder Modal -->
   <div class="modal-overlay" id="fileMoveModal">
-    <div class="modal">
+	<div class="modal">
       <div class="modal-header">
-        <h2 id="fileMoveTitle">Move File or Folder</h2>
-        <button class="secondary" onclick="closeFileMoveModal()"
+		<h2 id="fileMoveTitle">Move File or Folder</h2>
+		<button class="secondary" onclick="closeFileMoveModal()"
                 aria-label="Close Move dialog">✕</button>
       </div>
       <div class="modal-body">
-        <div class="form-group">
+		<div class="form-group">
           <label>Moving</label>
           <code id="fileMoveSource"></code>
-        </div>
-        <div class="form-group">
+		</div>
+		<div class="form-group">
           <label for="fileMoveDestination">Destination folder</label>
           <select id="fileMoveDestination"></select>
-        </div>
-        <p style="font-size:0.85em;">
+		</div>
+		<p style="font-size:0.85em;">
           This provides the same move operation as dragging an item in the tree.
-        </p>
+		</p>
       </div>
       <div class="modal-footer">
-        <button class="secondary" id="fileMoveCancelBtn"
+		<button class="secondary" id="fileMoveCancelBtn"
                 onclick="closeFileMoveModal()">Cancel</button>
-        <button class="success" id="fileMoveConfirmBtn"
+		<button class="success" id="fileMoveConfirmBtn"
                 onclick="confirmFileMoveModal()">Move</button>
       </div>
-    </div>
+	</div>
   </div>
 
 
@@ -2021,64 +2021,64 @@
 
   <!-- Forge Bridge Trust Modal -->
   <div class="modal-overlay" id="forgeBridgeTrustModal" aria-hidden="true">
-    <div class="modal unsaved-modal">
+	<div class="modal unsaved-modal">
       <div class="modal-header">
-        <h2 id="forgeBridgeTrustHeading">🌉 Bridge Connection Request</h2>
+		<h2 id="forgeBridgeTrustHeading">🌉 Bridge Connection Request</h2>
       </div>
       <div class="modal-body">
-        <p id="forgeBridgeTrustWarning" style="margin-bottom:12px;">
+		<p id="forgeBridgeTrustWarning" style="margin-bottom:12px;">
           A page is requesting access to the Forge IDE Bridge.
-        </p>
-        <p style="margin-bottom:12px;">
+		</p>
+		<p style="margin-bottom:12px;">
           Allowing access lets this page proxy <strong>.gov</strong> network
           requests through Forge IDE and run sandboxed code on your behalf.
-        </p>
-        <div style="background:#1e1e1e; border:1px solid #3e3e42; border-left:3px solid #ffc107; border-radius:4px; padding:10px 14px; margin-bottom:14px;">
+		</p>
+		<div style="background:#1e1e1e; border:1px solid #3e3e42; border-left:3px solid #ffc107; border-radius:4px; padding:10px 14px; margin-bottom:14px;">
           <div style="font-size:0.78em; color:#949494; margin-bottom:4px;">Requesting origin</div>
           <code id="forgeBridgeTrustOrigin" style="color:#4fc3f7; font-size:0.95em; word-break:break-all;"></code>
-        </div>
-        <p style="font-size:0.85em; color:#949494; line-height:1.6;">
+		</div>
+		<p style="font-size:0.85em; color:#949494; line-height:1.6;">
           <strong style="color:#d4d4d4;">Allow</strong> — permits this connection for the current session only.<br>
           <strong style="color:#d4d4d4;">Deny</strong> — blocks this origin. The requesting page will be notified.
-        </p>
+		</p>
       </div>
       <div class="modal-footer">
-        <button class="danger"   id="forgeBridgeDeny">Deny</button>
-        <button class="success"  id="forgeBridgeAllowOnce">Allow for this session</button>
+		<button class="danger"   id="forgeBridgeDeny">Deny</button>
+		<button class="success"  id="forgeBridgeAllowOnce">Allow for this session</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <!-- Forge Bridge Privileged Eval Modal -->
   <div class="modal-overlay" id="forgeBridgePrivEvalModal" aria-hidden="true">
-    <div class="modal unsaved-modal" style="max-width:520px;">
+	<div class="modal unsaved-modal" style="max-width:520px;">
       <div class="modal-header">
-        <h2>⚠️ Privileged Code Execution Request</h2>
+		<h2>⚠️ Privileged Code Execution Request</h2>
       </div>
       <div class="modal-body">
-        <p style="margin-bottom:10px;">
+		<p style="margin-bottom:10px;">
           A connected page wants to run code <strong>directly inside Forge IDE</strong>
           with full access to your project, VFS, and stored credentials.
-        </p>
-        <div style="background:#1e1e1e; border:1px solid #3e3e42; border-left:3px solid #ffc107; border-radius:4px; padding:8px 12px; margin-bottom:10px;">
+		</p>
+		<div style="background:#1e1e1e; border:1px solid #3e3e42; border-left:3px solid #ffc107; border-radius:4px; padding:8px 12px; margin-bottom:10px;">
           <div style="font-size:0.78em; color:#949494; margin-bottom:3px;">From</div>
           <code id="forgeBridgePrivEvalOrigin" style="color:#4fc3f7; font-size:0.88em;"></code>
-        </div>
-        <div style="background:#1e1e1e; border:1px solid #3e3e42; border-radius:4px; padding:8px 12px; margin-bottom:12px;">
+		</div>
+		<div style="background:#1e1e1e; border:1px solid #3e3e42; border-radius:4px; padding:8px 12px; margin-bottom:12px;">
           <div style="font-size:0.78em; color:#949494; margin-bottom:4px;">Code to execute (preview)</div>
           <pre id="forgeBridgePrivEvalCode" style="margin:0; font-size:0.8em; color:#d4d4d4; white-space:pre-wrap; word-break:break-all; max-height:120px; overflow-y:auto;"></pre>
-        </div>
-        <p style="font-size:0.85em; color:#f48771; line-height:1.5;">
+		</div>
+		<p style="font-size:0.85em; color:#f48771; line-height:1.5;">
           ⚠️ This grants full access to your IDE session. Only allow if you
           trust this page and initiated this action yourself.
           There is no "always allow" for privileged execution.
-        </p>
+		</p>
       </div>
       <div class="modal-footer">
-        <button class="danger"   id="forgeBridgePrivEvalDeny">Deny</button>
-        <button class="warning"  id="forgeBridgePrivEvalAllow">Allow This Once</button>
+		<button class="danger"   id="forgeBridgePrivEvalDeny">Deny</button>
+		<button class="warning"  id="forgeBridgePrivEvalAllow">Allow This Once</button>
       </div>
-    </div>
+	</div>
   </div>
 
   <!-- Load modules in order -->
@@ -2211,25 +2211,25 @@
   <div class="modal-overlay" id="shareCommentModal">
       <div class="modal share-comment-modal">
       <div class="modal-header">
-        <h2>💬 Comment URL</h2>
-        <button class="secondary" onclick="closeShareCommentModal()"
+		<h2>💬 Comment URL</h2>
+		<button class="secondary" onclick="closeShareCommentModal()"
                 aria-label="Close Comment URL dialog">✕</button>
       </div>
       <div class="modal-body">
-        <div class="share-comment-field">
+		<div class="share-comment-field">
           <label for="shareCommentName" class="share-comment-label">Your Name (optional)</label>
           <input type="text" id="shareCommentName" class="share-comment-control" placeholder="e.g. Tyler">
-        </div>
-        <div class="share-comment-field">
+		</div>
+		<div class="share-comment-field">
           <label for="shareCommentMessage" class="share-comment-label">Comment</label>
           <textarea id="shareCommentMessage" class="share-comment-control share-comment-message" rows="4" placeholder="Type your comment here..."></textarea>
-        </div>
-        <div style="display:flex; justify-content:flex-end; gap:10px;">
+		</div>
+		<div style="display:flex; justify-content:flex-end; gap:10px;">
           <button class="secondary" onclick="closeShareCommentModal()">Cancel</button>
           <button class="success" onclick="generateShareCommentUrl()">📋 Copy URL</button>
-        </div>
+		</div>
       </div>
-    </div>
+	</div>
   </div>
 </body>
 </html>

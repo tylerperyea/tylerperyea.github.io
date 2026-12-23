@@ -1,7 +1,4 @@
-// forge-codemirror.js
-// Thin wrapper around CodeMirror 5 for the FORGE IDE editor.
-// Exposes a textarea-like API so app.js call sites need minimal changes.
-// Loaded after codemirror.min.js from CDN.
+
 const ForgeEditor = (() => {
     let _cm = null;
     let _onChange = null;
@@ -70,10 +67,7 @@ const ForgeEditor = (() => {
         };
         return modes[ext] || null;
     }
-    /**
-     * Initialize CodeMirror on the textarea element.
-     * Should be called once after the DOM is ready.
-     */
+
     function init(textareaEl) {
         if (_cm) return; // already initialized
         if (!textareaEl) {
@@ -145,9 +139,7 @@ const ForgeEditor = (() => {
         seedHintContext();
         console.log('[ForgeEditor] CodeMirror initialized');
     }
-    /**
-     * Set the editor content and optionally update the mode.
-     */
+
     function setValue(content, path, preserveHistory = false) {
         if (!_cm) return;
         const mode = modeForPath(path);
@@ -164,9 +156,7 @@ const ForgeEditor = (() => {
             _isSettingValue = false;
         }
     }
-    /**
-     * Get the current editor content.
-     */
+
     function getValue() {
         if (!_cm) return '';
         return _cm.getValue();
@@ -183,18 +173,11 @@ const ForgeEditor = (() => {
             setTimeout(() => _cm.refresh(), 10);
         }
     }
-    /**
-     * Register a callback for content changes.
-     * Called with the new value as the first argument.
-     */
+
     function onChange(fn) {
         _onChange = fn;
     }
-    /**
-     * Seed the global hint context with known FORGE and library APIs.
-     * CM5's javascript hint looks at window globals for completions,
-     * so we inject stub objects that mirror the real API shapes.
-     */
+
     function seedHintContext() {
         // Vue 3 globals
         if (!window.Vue) {
@@ -238,9 +221,7 @@ const ForgeEditor = (() => {
             };
         }
     }
-    /**
-     * Trigger the appropriate hint based on current mode.
-     */
+
     function triggerHint(cm) {
         if (!cm || typeof CodeMirror.showHint !== 'function') return;
         const mode = cm.getOption('mode');
@@ -271,15 +252,11 @@ const ForgeEditor = (() => {
     function isReady() {
         return !!_cm;
     }
-    // -- In-editor Search -----------------------------------------------------
+
     let _searchMatches  = [];
     let _searchIndex    = -1;
     let _lastQuery      = '';
-    /**
-     * Find all occurrences of `query` in the editor.
-     * Highlights them and jumps to the first (or keeps the current index).
-     * Returns { total, current } counts.
-     */
+
     function searchFind(query) {
         if (!_cm) return { total: 0, current: 0 };
         _lastQuery    = query;
@@ -303,20 +280,14 @@ const ForgeEditor = (() => {
         }
         return { total: _searchMatches.length, current: _searchIndex + 1 };
     }
-    /**
-     * Step to the next match (+1) or previous match (-1).
-     * Returns { total, current } counts.
-     */
+
     function searchStep(direction) {
         if (!_cm || _searchMatches.length === 0) return { total: 0, current: 0 };
         _searchIndex = (_searchIndex + direction + _searchMatches.length) % _searchMatches.length;
         _scrollToMatch(_searchIndex);
         return { total: _searchMatches.length, current: _searchIndex + 1 };
     }
-    /**
-     * Replace the currently highlighted match with `replacement`.
-     * Returns updated { total, current } after the replacement.
-     */
+
     function searchReplaceOne(replacement) {
         if (!_cm || _searchMatches.length === 0 || _searchIndex < 0) {
             return { total: _searchMatches.length, current: 0 };
@@ -325,13 +296,10 @@ const ForgeEditor = (() => {
         const from   = _cm.posFromIndex(start);
         const to     = _cm.posFromIndex(start + _lastQuery.length);
         _cm.replaceRange(replacement, from, to);
-        // Re-run find to rebuild match list after mutation
+
         return searchFind(_lastQuery);
     }
-    /**
-     * Replace ALL matches with `replacement`.
-     * Returns the count of replacements made.
-     */
+
     function searchReplaceAll(replacement) {
         if (!_cm || !_lastQuery) return 0;
         const content  = _cm.getValue();
@@ -345,16 +313,14 @@ const ForgeEditor = (() => {
         _searchIndex   = -1;
         return count;
     }
-    /**
-     * Clear all search highlights and reset state.
-     */
+
     function searchClear() {
         _searchMatches = [];
         _searchIndex   = -1;
         _lastQuery     = '';
         if (_cm) _cm.getAllMarks().forEach(m => m.clear());
     }
-    /** Internal: scroll to and select match at index `i`. */
+
     function _scrollToMatch(i) {
         if (!_cm || i < 0 || i >= _searchMatches.length) return;
         const start = _searchMatches[i];
@@ -364,10 +330,7 @@ const ForgeEditor = (() => {
         _cm.setSelection(from, to);
         _cm.scrollIntoView({ from, to }, 80);
     }
-    /**
-     * Move the cursor/selection to a specific line (and optional
-     * character range) and scroll it into view. Used by global search.
-     */
+
     function jumpToLine(lineIndex, chStart, chLen) {
         if (!_cm) return;
         const from = { line: lineIndex, ch: chStart || 0 };

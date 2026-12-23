@@ -310,6 +310,8 @@
         _setBranchMode('new');
         _setRepositoryMode('existing');
         _resetPushProjectBrowser();
+        _bindBranchLookup();
+        _loadPushBranches();
         _updateMrTitlePlaceholder();
         _updateDeleteWarning();
         _bindPreviewGuard();
@@ -330,6 +332,33 @@
     let _projectSearchPage = 1;
     function _projectBrowserApi() {
         return window.ForgeGitProjects || null;
+    }
+    let _pushBranchPicker;
+    function _loadPushBranches(project = _val('pushGitlabProject')) {
+        const api = _projectBrowserApi(), status = _el('pushSourceBranchStatus');
+        if (!_pushBranchPicker || !api?.loadBranches || !status) return;
+        return api.loadBranches(
+            _pushBranchPicker,status,_val('pushGitlabToken'),
+            String(project || '').trim(),_providerName()
+        );
+    }
+    function _bindBranchLookup() {
+        const api=_projectBrowserApi(), input=_el('pushSourceBranch');
+        const list=_el('pushSourceBranchOptions');
+        if (!_pushBranchPicker && api?.createBranchPicker && input && list) {
+            _pushBranchPicker=api.createBranchPicker(input,list,()=>{
+                _updateForceWarn();
+                _updateMrTitlePlaceholder();
+                _invalidatePreview();
+            });
+        }
+        for (const id of ['pushGitlabProject','pushGitlabToken']) {
+            const el=_el(id);
+            if (el && !el.dataset.branchLookupBound) {
+                el.dataset.branchLookupBound='1';
+                el.addEventListener('change',_loadPushBranches);
+            }
+        }
     }
     function _setProjectBrowserExpanded(expanded) {
         const browser = _el('pushGitlabProjectBrowser');
@@ -367,6 +396,9 @@
         if (normalized.default_branch) {
             _setVal('pushSourceBranch', normalized.default_branch);
         }
+        _loadPushBranches(
+            normalized.path_with_namespace || normalized.id
+        );
         if (api.remember&&_providerName()==='gitlab') api.remember(normalized);
         _renderPushRecentProjects();
         _setProjectBrowserExpanded(false);

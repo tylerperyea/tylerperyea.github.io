@@ -1,6 +1,32 @@
 // Vue panels app; mounts existing DOM and exposes window.forgePanels.
 (function () {
     const { createApp, ref, computed, reactive } = Vue;
+    const vfsVersion = ref(0);
+    const draftBytes = reactive(new Map());
+    const savedSizes = computed(() => {
+        void vfsVersion.value;
+        const files = new Map();
+        let total = 0;
+        if (typeof vfs !== 'undefined') {
+            for (const path of vfs.getAllPaths()) {
+                const bytes = vfs.getFileSizeBytes(path);
+                files.set(path, bytes);
+                total += bytes;
+            }
+        }
+        return { files, total };
+    });
+    function fileBytes(path) {
+        return draftBytes.get(path) ?? savedSizes.value.files.get(path) ?? 0;
+    }
+    const projectBytes = computed(() => {
+        const { files, total } = savedSizes.value;
+        let bytes = total;
+        for (const [path, size] of draftBytes) {
+            if (files.has(path)) bytes += size - files.get(path);
+        }
+        return bytes;
+    });
     function focusForgeEditorSoon() {
         setTimeout(() => {
             if (typeof ForgeEditor !== 'undefined') ForgeEditor.focus();
@@ -41,7 +67,7 @@
                         isJs:       p.endsWith('.js'),
                         statusIcon: this.getIcon(meta),
                         statusTitle: this.getTitle(p, meta),
-                        sizeLabel:  vfs.formatBytes(vfs.getFileSizeBytes(p)),
+                        sizeLabel:  vfs.formatBytes(fileBytes(p)),
                     };
                 });
             },
@@ -192,7 +218,7 @@
                 const binary   = paths.filter(p => vfs.getEncoding(p) === 'base64').length;
                 const withUrl  = paths.filter(p => vfs.getUrl(p)).length;
                 const withDesc = paths.filter(p => vfs.getDescription(p)).length;
-                const size     = vfs.formatBytes(vfs.getTotalSizeBytes());
+                const size     = vfs.formatBytes(projectBytes.value);
                 return { total, excluded, binary, withUrl, withDesc, size,
                          text: total - excluded - binary };
             }
@@ -362,7 +388,7 @@
                 if (meta.encoding === 'base64') return '\uD83D\uDCE6';
                 return meta.description ? '\uD83D\uDCDD' : '\uD83D\uDCC4';
             },
-            sizeLabel() { return this.isDir ? '' : vfs.formatBytes(vfs.getFileSizeBytes(this.node.path)); },
+            sizeLabel() { return this.isDir ? '' : vfs.formatBytes(fileBytes(this.node.path)); },
             dropTargetDir() {
                 return this.isDir ? this.node.path : this.node.path.slice(0, Math.max(0, this.node.path.lastIndexOf('/')));
             },
@@ -989,7 +1015,7 @@
         components: { ProjectSettingsPanel, ForgeFileList, ForgeFileTree, EditorTabBar, ConsolePanel, NetworkPanel },
         setup() {
             const activeTab        = ref('preview');
-            const vfsVersion       = ref(0);
+
             const selectedFilePath = ref(null);
             const FILE_VIEW_MODE_KEY = 'forge_file_view_mode';
             const fileViewMode = ref(
@@ -1102,7 +1128,7 @@
             const projectSizeLabel = computed(() => {
                 void vfsVersion.value;
                 if (typeof vfs === 'undefined') return '0 B';
-                return vfs.formatBytes(vfs.getTotalSizeBytes());
+                return vfs.formatBytes(projectBytes.value);
             });
             // Console state
             const consoleLogs = ref([]);
@@ -1190,6 +1216,7 @@
             // or null if no tabs remain. Callers use this to load the
             // new active file or call closeEditor().
             function closeTab(path) {
+                draftBytes.delete(path);
                 const idx = openTabs.value.findIndex(t => t.path === path);
                 if (idx === -1) return null;
                 openTabs.value.splice(idx, 1);
@@ -1200,21 +1227,29 @@
                 }
                 return activeTabPath.value;
             }
-            function setTabUnsaved(path, unsaved) {
+            function setTabUnsaved(path, unsaved, content) {
+                if (!unsaved) draftBytes.delete(path);
+                else if (typeof content === 'string') draftBytes.set(path, new Blob([content]).size);
                 const tab = openTabs.value.find(t => t.path === path);
                 if (tab) tab.unsaved = !!unsaved;
             }
             function renameTab(oldPath, newPath) {
+                if (draftBytes.has(oldPath)) {
+                    draftBytes.set(newPath, draftBytes.get(oldPath));
+                    draftBytes.delete(oldPath);
+                }
                 const tab = openTabs.value.find(t => t.path === oldPath);
                 if (tab) tab.path = newPath;
                 if (activeTabPath.value === oldPath) activeTabPath.value = newPath;
             }
             function closeAllTabs() {
+                draftBytes.clear();
                 openTabs.value  = [];
                 activeTabPath.value = null;
             }
             function closeTabsForPaths(paths) {
                 const pathSet = new Set(paths);
+                for (const path of pathSet) draftBytes.delete(path);
                 openTabs.value = openTabs.value.filter(t => !pathSet.has(t.path));
                 if (activeTabPath.value && pathSet.has(activeTabPath.value)) {
                     activeTabPath.value = openTabs.value.length > 0

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FORGE Bookmarklet Tool</title>
-    <style>
+	<meta charset="utf-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FORGE Bookmarklet Tool</title>
+	<style>
         * {
             margin: 0;
             padding: 0;
@@ -360,7 +360,7 @@
             }
         }
     </style>
-    <script>
+	<script>
         let $ = (a) => document.querySelector(a);
 
         // Compress to base64
@@ -442,82 +442,82 @@
             return m;
         }
     </script>
-    <script src="forge-version.js" defer></script>
+	<script src="forge-version.js" defer></script>
 </head>
 <body>
-    <div class="header">
-        <div class="header-top">
-            <div>
-                <h1>🔖 FORGE Bookmarklet Tool</h1>
-                <p>Encode and decode JavaScript bookmarklets</p>
-            </div>
-            <div class="header-links">
-                <a href="index.html">🚀 FORGE IDE</a>
-                <a href="#" data-forge-repository-link>📚 GitLab Repo</a>
-            </div>
-        </div>
-    </div>
+	<div class="header">
+		<div class="header-top">
+			<div>
+				<h1>🔖 FORGE Bookmarklet Tool</h1>
+				<p>Encode and decode JavaScript bookmarklets</p>
+			</div>
+			<div class="header-links">
+				<a href="index.html">🚀 FORGE IDE</a>
+				<a href="#" data-forge-repository-link>📚 GitLab Repo</a>
+			</div>
+		</div>
+	</div>
 
-    <div class="container">
-        <div class="controls-bar">
-            <div class="control-group">
-                <label for="bookName">Name:</label>
-                <input id="bookName" value="My Bookmarklet" />
-            </div>
-            <div class="checkbox-group">
-                <input id="compChk" type="checkbox" checked />
-                <label for="compChk">Compress (gzip)</label>
-            </div>
-            <div class="checkbox-group">
-                <input id="cspSafeChk" type="checkbox" />
-                <label for="cspSafeChk">CSP-Safe (no eval)</label>
-            </div>
-            <div class="checkbox-group">
-                <input id="minifyChk" type="checkbox" checked />
-                <label for="minifyChk">Minify (CSP-safe)</label>
-            </div>
-            <div class="size-display">
-                <div class="size-item">
-                    <span>Input:</span>
-                    <span class="size-value" id="inputSize">0 bytes</span>
-                </div>
-                <div class="size-item">
-                    <span>Output:</span>
-                    <span class="size-value" id="outputSize">0 bytes</span>
-                </div>
-                <div class="size-item" id="savingsDisplay" style="display: none;">
-                    <span class="size-savings" id="savings"></span>
-                </div>
-            </div>
-            <div class="bookmarklet-link">
-                <span>📌 Drag to bookmarks:</span>
-                <a id="bookmarklet" href="">My Bookmarklet</a>
-            </div>
-            <button class="help-toggle" onclick="document.querySelector('.info-box').classList.toggle('visible')">
+	<div class="container">
+		<div class="controls-bar">
+			<div class="control-group">
+				<label for="bookName">Name:</label>
+				<input id="bookName" value="My Bookmarklet" />
+			</div>
+			<div class="checkbox-group">
+				<input id="compChk" type="checkbox" checked />
+				<label for="compChk">Compress (gzip)</label>
+			</div>
+			<div class="checkbox-group">
+				<input id="cspSafeChk" type="checkbox" />
+				<label for="cspSafeChk">CSP-Safe (no eval)</label>
+			</div>
+			<div class="checkbox-group">
+				<input id="minifyChk" type="checkbox" checked />
+				<label for="minifyChk">Minify (CSP-safe)</label>
+			</div>
+			<div class="size-display">
+				<div class="size-item">
+					<span>Input:</span>
+					<span class="size-value" id="inputSize">0 bytes</span>
+				</div>
+				<div class="size-item">
+					<span>Output:</span>
+					<span class="size-value" id="outputSize">0 bytes</span>
+				</div>
+				<div class="size-item" id="savingsDisplay" style="display: none;">
+					<span class="size-savings" id="savings"></span>
+				</div>
+			</div>
+			<div class="bookmarklet-link">
+				<span>📌 Drag to bookmarks:</span>
+				<a id="bookmarklet" href="">My Bookmarklet</a>
+			</div>
+			<button class="help-toggle" onclick="document.querySelector('.info-box').classList.toggle('visible')">
                 ℹ️ Help
-            </button>
-        </div>
+			</button>
+		</div>
 
-        <div class="info-box">
-            <h2>How to Use</h2>
-            <p>
-                <strong>Encode:</strong> Paste JavaScript in the left panel → Click "Encode →" → Get bookmarklet on the right. 
+		<div class="info-box">
+			<h2>How to Use</h2>
+			<p>
+				<strong>Encode:</strong> Paste JavaScript in the left panel → Click "Encode →" → Get bookmarklet on the right. 
                 Drag the bookmark link above to your bookmarks bar.<br><br>
-                <strong>Decode:</strong> Paste a bookmarklet URL in the right panel → Click "← Decode" → See the original JavaScript on the left.
-                <br><br>
-                <strong>Compression:</strong> Enable for large scripts to reduce URL length. Uses eval() to execute decompressed code (blocked by CSP).<br><br>
-                <strong>CSP-Safe:</strong> Enable for sites with strict Content Security Policy that blocks eval(). Code is inlined directly. Choose compression OR CSP-safe, not both.<br><br>
-                <strong>Minify:</strong> Remove whitespace and comments to reduce size. Works with CSP-Safe mode. Not as effective as gzip compression, but better than nothing.
-            </p>
-        </div>
+				<strong>Decode:</strong> Paste a bookmarklet URL in the right panel → Click "← Decode" → See the original JavaScript on the left.
+				<br><br>
+				<strong>Compression:</strong> Enable for large scripts to reduce URL length. Uses eval() to execute decompressed code (blocked by CSP).<br><br>
+				<strong>CSP-Safe:</strong> Enable for sites with strict Content Security Policy that blocks eval(). Code is inlined directly. Choose compression OR CSP-safe, not both.<br><br>
+				<strong>Minify:</strong> Remove whitespace and comments to reduce size. Works with CSP-Safe mode. Not as effective as gzip compression, but better than nothing.
+			</p>
+		</div>
 
-        <div class="editor-container">
-            <div class="editor-panel">
-                <div class="editor-header">
-                    <h3>JavaScript Code</h3>
-                    <span class="hint">Your readable code</span>
-                </div>
-                <textarea id="input" placeholder="// Paste your JavaScript code here
+		<div class="editor-container">
+			<div class="editor-panel">
+				<div class="editor-header">
+					<h3>JavaScript Code</h3>
+					<span class="hint">Your readable code</span>
+				</div>
+				<textarea id="input" placeholder="// Paste your JavaScript code here
 // Example:
 alert('Hello from FORGE!');
 
@@ -526,27 +526,27 @@ alert('Hello from FORGE!');
     const name = prompt('What is your name?');
     alert('Hello, ' + name + '!');
 })();"></textarea>
-            </div>
+			</div>
 
-            <div class="button-group">
-                <button id="map">Encode →</button>
-                <button id="unmap" class="secondary">← Decode</button>
-            </div>
+			<div class="button-group">
+				<button id="map">Encode →</button>
+				<button id="unmap" class="secondary">← Decode</button>
+			</div>
 
-            <div class="editor-panel">
-                <div class="editor-header">
-                    <h3>Bookmarklet Code</h3>
-                    <span class="hint">Encoded for browser</span>
-                </div>
-                <textarea id="output" placeholder="javascript:(function(){...})();
+			<div class="editor-panel">
+				<div class="editor-header">
+					<h3>Bookmarklet Code</h3>
+					<span class="hint">Encoded for browser</span>
+				</div>
+				<textarea id="output" placeholder="javascript:(function(){...})();
 
 The encoded bookmarklet will appear here.
 Click 'Encode →' to convert your JavaScript."></textarea>
-            </div>
-        </div>
-    </div>
+			</div>
+		</div>
+	</div>
 
-    <script>
+	<script>
         function updateSizes(inputText, outputText) {
             const inputBytes = new Blob([inputText]).size;
             const outputBytes = new Blob([outputText]).size;

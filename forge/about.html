@@ -1,667 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About FDA FORGE IDE</title>
-  <style>
-    /* -- Reset & base -- */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg:        #1e1e1e;
-      --bg2:       #252526;
-      --bg3:       #2d2d30;
-      --border:    #3e3e42;
-      --text:      #d4d4d4;
-      --text-dim:  #949494;
-      --blue:      #0e639c;
-      --blue-lt:   #4fc3f7;
-      --green:     #28a745;
-      --purple:    #5c2d91;
-      --teal:      #17a2b8;
-      --red:       #dc3545;
-      --gold:      #e5b611;
-    }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-
-    a { color: var(--blue-lt); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    code {
-      font-family: 'Consolas', 'Monaco', monospace;
-      background: #0d0d0d;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 1px 6px;
-      font-size: 0.88em;
-      color: var(--blue-lt);
-    }
-
-    pre {
-      background: #0d0d0d;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 14px 16px;
-      font-family: 'Consolas', 'Monaco', monospace;
-      font-size: 0.88em;
-      color: var(--blue-lt);
-      overflow-x: auto;
-      margin: 8px 0;
-    }
-
-    /* -- Layout -- */
-    .page-header {
-      background: var(--bg3);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .page-header-left {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .page-header h1 {
-      font-size: 1.2em;
-      color: #fff;
-    }
-
-    .page-header-links {
-      display: flex;
-      gap: 10px;
-    }
-
-    .header-btn {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 14px;
-      border-radius: 4px;
-      font-size: 0.85em;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s;
-      display: inline-block;
-    }
-
-    .header-btn:hover {
-      background: var(--border);
-      text-decoration: none;
-    }
-
-    .header-btn.primary {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: white;
-    }
-
-    .header-btn.primary:hover { background: #1177bb; }
-
-main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 48px 24px 80px;
-    }
-
-    section {
-      margin-bottom: 64px;
-    }
-
-    .section-label {
-      font-size: 0.75em;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--blue-lt);
-      margin-bottom: 8px;
-    }
-
-    h2 {
-      font-size: 1.8em;
-      color: #fff;
-      margin-bottom: 16px;
-      line-height: 1.2;
-    }
-
-    h3 {
-      font-size: 1.15em;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-
-    p { margin-bottom: 12px; color: var(--text); }
-    p:last-child { margin-bottom: 0; }
-
-    /* -- Hero -- */
-    .hero {
-      text-align: center;
-      padding: 48px 0 32px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 64px;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: var(--blue);
-      color: white;
-      font-size: 0.75em;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: 2.8em;
-      color: #fff;
-      margin-bottom: 16px;
-      line-height: 1.1;
-    }
-
-    .hero-sub {
-      font-size: 1.15em;
-      color: var(--text-dim);
-      max-width: 640px;
-      margin: 0 auto 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .hero-note {
-      margin: -10px auto 24px;
-      color: var(--text);
-      font-size: 0.95em;
-    }
-
-    .tradeoff-diagram {
-      margin: 28px 0 18px;
-      padding: 20px;
-      overflow-x: auto;
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-    }
-
-    .tradeoff-diagram svg {
-      display: block;
-      width: 100%;
-      min-width: 700px;
-      height: auto;
-      margin: 0 auto;
-    }
-
-    .tradeoff-diagram .diagram-title {
-      fill: #fff;
-      font-size: 20px;
-      font-weight: 700;
-      text-anchor: middle;
-    }
-
-    .tradeoff-diagram .diagram-circle {
-      fill: var(--bg);
-      stroke: #7f93aa;
-      stroke-width: 3;
-    }
-
-    .tradeoff-diagram .diagram-center {
-      fill: #17324d;
-      stroke: #4fc3f7;
-      stroke-width: 4;
-    }
-
-    .tradeoff-diagram .diagram-label {
-      fill: #fff;
-      font-size: 16px;
-      font-weight: 600;
-      text-anchor: middle;
-    }
-
-    .tradeoff-diagram .diagram-center-label {
-      fill: #7dd3fc;
-      font-size: 18px;
-      font-weight: 700;
-      text-anchor: middle;
-    }
-
-    .tradeoff-diagram .negative-line {
-      stroke: #ff6b6b;
-      stroke-width: 2;
-      stroke-dasharray: 8 7;
-    }
-
-    .tradeoff-diagram .positive-line {
-      stroke: #3fb950;
-      stroke-width: 3;
-    }
-
-    .tradeoff-diagram .negative-mark,
-    .tradeoff-diagram .positive-mark {
-      fill: var(--bg2);
-      stroke-width: 2;
-    }
-
-    .tradeoff-diagram .negative-mark {
-      stroke: #ff6b6b;
-    }
-
-    .tradeoff-diagram .positive-mark {
-      stroke: #3fb950;
-    }
-
-    .tradeoff-diagram .negative-text {
-      fill: #ff8a8a;
-    }
-
-    .tradeoff-diagram .positive-text {
-      fill: #56d364;
-    }
-
-    .tradeoff-diagram .relation-text {
-      font-size: 18px;
-      font-weight: 700;
-      text-anchor: middle;
-      dominant-baseline: middle;
-    }
-
-    .tradeoff-diagram .change-arrow {
-      fill: #7f93aa;
-    }
-
-    .diagram-note {
-      max-width: 720px;
-      margin: 0 auto;
-      color: var(--text-dim);
-      text-align: center;
-      font-size: 0.9em;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 10px 22px;
-      border-radius: 5px;
-      font-size: 0.95em;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background 0.2s, transform 0.1s;
-      border: none;
-    }
-
-    .btn:hover { text-decoration: none; transform: translateY(-1px); }
-    .btn-primary  { background: var(--blue);  color: white; }
-    .btn-primary:hover  { background: #1177bb; }
-    .btn-success  { background: var(--green); color: white; }
-    .btn-success:hover  { background: #218838; }
-    .btn-outline  { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-outline:hover  { background: var(--bg3); }
-
-    /* -- Ecosystem diagram -- */
-    .ecosystem {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0;
-      flex-wrap: wrap;
-      margin: 32px 0;
-    }
-
-    .eco-node {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 16px 20px;
-      text-align: center;
-      min-width: 120px;
-      flex-shrink: 0;
-    }
-
-    .eco-node-icon { font-size: 1.8em; margin-bottom: 6px; }
-    .eco-node-label { font-size: 0.8em; font-weight: 600; color: #fff; }
-    .eco-node-sub { font-size: 0.72em; color: var(--text-dim); margin-top: 2px; }
-
-    .eco-arrow {
-      font-size: 1.4em;
-      color: var(--border);
-      padding: 0 8px;
-      flex-shrink: 0;
-    }
-
-    /* -- Getting started steps -- */
-    .phase {
-      margin-bottom: 40px;
-    }
-
-    .phase-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .phase-number {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: var(--blue);
-      color: white;
-      font-weight: 700;
-      font-size: 1em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .phase-title {
-      font-size: 1.15em;
-      font-weight: 600;
-      color: #fff;
-    }
-
-    .phase-subtitle {
-      font-size: 0.82em;
-      color: var(--text-dim);
-    }
-
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .step {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--bg3);
-      border: 1px solid var(--border);
-      color: var(--blue-lt);
-      font-size: 0.8em;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .step-body { flex: 1; }
-
-    .step-title {
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .step-desc {
-      font-size: 0.88em;
-      color: var(--text-dim);
-      line-height: 1.5;
-    }
-
-    .step-note {
-      margin-top: 6px;
-      font-size: 0.82em;
-      color: var(--text-dim);
-      background: var(--bg3);
-      border-left: 3px solid var(--gold);
-      padding: 6px 10px;
-      border-radius: 0 4px 4px 0;
-    }
-
-    /* -- Bookmarklet drag target -- */
-    .bookmarklet-zone {
-      background: var(--bg2);
-      border: 2px dashed var(--border);
-      border-radius: 8px;
-      padding: 24px;
-      text-align: center;
-      margin: 16px 0;
-      transition: border-color 0.2s;
-    }
-
-    .bookmarklet-zone:hover { border-color: var(--blue-lt); }
-
-    .bookmarklet-zone-label {
-      font-size: 0.82em;
-      color: var(--text-dim);
-      margin-bottom: 14px;
-    }
-
-    .bookmarklet-drag-link {
-      display: inline-block;
-      background: var(--blue);
-      color: white;
-      padding: 10px 22px;
-      border-radius: 5px;
-      font-weight: 700;
-      font-size: 1em;
-      cursor: grab;
-      text-decoration: none;
-      border: 2px solid #1177bb;
-      transition: background 0.2s, transform 0.1s;
-      user-select: none;
-    }
-
-    .bookmarklet-drag-link:hover {
-      background: #1177bb;
-      text-decoration: none;
-      transform: scale(1.03);
-    }
-
-    .bookmarklet-drag-link:active { cursor: grabbing; }
-
-    .bookmarklet-loading {
-      color: var(--text-dim);
-      font-size: 0.88em;
-      padding: 16px;
-    }
-
-    .bookmarklet-unavailable {
-      color: var(--text-dim);
-      font-size: 0.85em;
-    }
-
-    /* -- CLI sync section -- */
-    .cli-workflow {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin: 16px 0;
-    }
-
-    @media (max-width: 600px) {
-      .cli-workflow { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 2em; }
-      .ecosystem { gap: 8px; }
-      .eco-arrow { display: none; }
-    }
-
-    .cli-card {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 16px;
-    }
-
-    .cli-card-title {
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 8px;
-      font-size: 0.95em;
-    }
-
-    .cli-card-desc {
-      font-size: 0.82em;
-      color: var(--text-dim);
-      margin-bottom: 10px;
-    }
-
-    /* -- FAQ -- */
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .faq-item {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    .faq-question {
-      width: 100%;
-      background: var(--bg2);
-      border: none;
-      color: #fff;
-      padding: 14px 18px;
-      text-align: left;
-      font-size: 0.95em;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: background 0.15s;
-    }
-
-    .faq-question:hover { background: var(--bg3); }
-
-    .faq-chevron {
-      font-size: 0.8em;
-      color: var(--text-dim);
-      transition: transform 0.2s;
-      flex-shrink: 0;
-    }
-
-    .faq-item.open .faq-chevron { transform: rotate(180deg); }
-
-    .faq-answer {
-      display: none;
-      padding: 14px 18px;
-      font-size: 0.88em;
-      color: var(--text-dim);
-      background: var(--bg);
-      border-top: 1px solid var(--border);
-      line-height: 1.6;
-    }
-
-    .faq-item.open .faq-answer { display: block; }
-
-    /* -- Footer -- */
-    .page-footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 24px;
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 0.82em;
-    }
-
-    .page-footer a { color: var(--blue-lt); }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    /* -- Inline CLI install -- */
-    #cliInstallInline { margin-top: 16px; }
-
-    /* -- Tip box -- */
-    .tip {
-      background: var(--bg2);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--blue-lt);
-      border-radius: 0 6px 6px 0;
-      padding: 12px 16px;
-      font-size: 0.85em;
-      color: var(--text-dim);
-      margin: 12px 0;
-      line-height: 1.5;
-    }
-
-    .tip strong { color: var(--text); }
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>About FDA FORGE IDE</title>
+	<link rel="stylesheet" href="styles.css">
+	<style>
+    :root{--about-dim:#949494;--about-border:#3e3e42;--about-panel:#252526;--about-blue:#4fc3f7}
+    body.about-page{height:auto;min-height:100vh;display:block;line-height:1.6}
+    .about-page .header{position:sticky;top:0;z-index:100}
+    .about-page main{width:min(960px,100%);margin:auto;padding:48px 24px 80px}
+    .about-page section{margin-bottom:56px}
+    .about-page h2{font-size:1.8em;color:#fff;margin-bottom:16px}
+    .about-page p{margin-bottom:12px}
+    .about-page a:not(.btn){color:var(--about-blue)}
+
+
+    .about-secondary{background:#3e3e42}
+    .hero{text-align:center;padding:48px 0 32px;border-bottom:1px solid var(--about-border);margin-bottom:56px}
+
+    .hero h1{font-size:2.8em;color:#fff;margin-bottom:16px;line-height:1.1}
+    .hero-sub{color:var(--about-dim);max-width:640px;margin:0 auto 28px}
+    .hero-actions,.ecosystem,.footer-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+    .tradeoff-diagram{margin:28px 0 18px;padding:16px;overflow:auto;background:var(--about-panel);border:1px solid var(--about-border);border-radius:6px}
+    .tradeoff-diagram svg{display:block;width:100%;min-width:700px}
+    .diagram-title,.diagram-label,.diagram-center-label,.relation-text{text-anchor:middle;font-weight:700}
+    .diagram-title,.diagram-label{fill:#fff}.diagram-title{font-size:20px}.diagram-label{font-size:16px}
+    .diagram-circle,.diagram-center{stroke-width:3}.diagram-circle{fill:#1e1e1e;stroke:#7f93aa}.diagram-center{fill:#17324d;stroke:#4fc3f7}
+    .negative-line{stroke:#ff6b6b;stroke-dasharray:8 7}.positive-line{stroke:#3fb950}
+    .negative-mark,.positive-mark{display:none}
+    .negative-text{fill:#ff8a8a}.positive-text{fill:#56d364}.relation-text{font-size:18px}.change-arrow{fill:#7f93aa}
+    .diagram-center-label{fill:#7dd3fc;font-size:18px}
+    .ecosystem{align-items:center;margin:28px 0}
+    .eco-node,.cli-card{background:var(--about-panel);border:1px solid var(--about-border);border-radius:6px;padding:16px}
+    .eco-node{text-align:center;min-width:120px}
+    .eco-node-label,.cli-card-title,.step-title,.phase-title{font-weight:600;color:#fff}
+    .eco-node-sub,.cli-card-desc,.phase-subtitle,.step-desc,.step-note,.bookmarklet-zone-label,.bookmarklet-loading,.bookmarklet-unavailable,.eco-arrow{color:var(--about-dim);font-size:.85em}
+    .phase{margin-bottom:32px}.phase-header,.step{display:flex;gap:12px}.phase-header{align-items:center;border-bottom:1px solid var(--about-border);padding-bottom:10px;margin-bottom:16px}
+    .phase-number,.step-num{display:grid;place-items:center;flex:none;border-radius:50%;font-weight:700}
+    .phase-number{width:34px;height:34px;background:#0e639c}.step-num{width:24px;height:24px;border:1px solid var(--about-border);color:var(--about-blue)}
+    .steps{display:grid;gap:12px}.step-body{flex:1}.step-note{margin-top:6px;padding-left:10px}
+    .bookmarklet-zone{border:2px dashed var(--about-border);padding:20px;text-align:center;margin:16px 0}
+    .bookmarklet-drag-link{display:inline-block;background:#0e639c;color:#fff!important;padding:10px 22px;border-radius:4px;font-weight:700;cursor:grab;text-decoration:none}
+    .cli-workflow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.cli-card-title{margin-bottom:8px}.cli-card-desc{margin-bottom:10px}
+    .faq-list{display:grid;gap:4px}.faq-item{border:1px solid var(--about-border);border-radius:6px;overflow:hidden}
+    .faq-question{width:100%;background:var(--about-panel);text-align:left;display:flex;justify-content:space-between;font-weight:600}
+    .faq-answer{display:none;padding:14px 18px;color:var(--about-dim)}.faq-item.open .faq-answer{display:block}
+    .tip{background:var(--about-panel);border:1px solid var(--about-border);border-left:3px solid var(--about-blue);border-radius:0 6px 6px 0;padding:12px 16px;font-size:.85em;color:var(--about-dim);margin:12px 0}
+    .page-footer{border-top:1px solid var(--about-border);padding:32px 24px;text-align:center;color:var(--about-dim);font-size:.82em}.footer-links{margin-bottom:16px}
+    @media(max-width:600px){.about-page main{padding:32px 16px 56px}.hero h1{font-size:2em}.cli-workflow{grid-template-columns:1fr}.eco-arrow{display:none}}
   </style>
 </head>
-<body>
+<body class="about-page">
 
 <!-- Header -->
-<header class="page-header">
-  <div class="page-header-left">
-    <h1>🔥 FDA FORGE IDE</h1>
-  </div>
-  <div class="page-header-links">
-    <a href="index.html" class="header-btn primary">Open IDE →</a>
-    <a href="bookmarklets.html" class="header-btn">Bookmarklets</a>
-    <a href="#" data-forge-repository-link target="_blank" class="header-btn">GitLab ↗</a>
-  </div>
+<header class="header">
+	<div class="header-left">
+	<h1>🔥 FDA FORGE IDE</h1>
+	</div>
+	<div class="header-controls">
+	<a href="index.html" class="btn info">Open IDE →</a>
+	<a href="bookmarklets.html" class="btn about-secondary">Bookmarklets</a>
+	<a href="#" data-forge-repository-link target="_blank" class="btn about-secondary">GitLab ↗</a>
+	</div>
 </header>
 
 <main>
 
-  <div class="hero">
-    <div class="hero-badge">FORGE</div>
-    <h1>Build it together.</h1>
-    <p class="hero-sub">
+	<div class="hero">
+	<div class="hero-badge">FORGE</div>
+	<h1>Build it together.</h1>
+	<p class="hero-sub">
       Software has an old rule: good, quick, cheap. Pick two.
       FORGE starts from a different question: what changes when the people
       building the thing can stay close to the work?
-    </p>
-    <p class="hero-note">
-      <strong>FORGE IDE:</strong> Build small, understand it, and keep moving.
-    </p>
-    <div class="hero-actions">
-      <a href="index.html" class="btn btn-primary">Open the IDE</a>
-      <a href="#getting-started" class="btn btn-outline">Get Started ↓</a>
-      <a href="#" data-forge-repository-link target="_blank" class="btn btn-outline">View source ↗</a>
-    </div>
-  </div>
+	</p>
+	<p class="hero-note">
+		<strong>FORGE IDE:</strong> Build small, understand it, and keep moving.
+	</p>
+	<div class="hero-actions">
+		<a href="index.html" class="btn info">Open the IDE</a>
+		<a href="#getting-started" class="btn about-secondary">Get Started ↓</a>
+		<a href="#" data-forge-repository-link target="_blank" class="btn about-secondary">View source ↗</a>
+	</div>
+	</div>
 
-  <section>
-    <div class="section-label">The idea</div>
-    <h2>The old rule is incomplete.</h2>
-    <p>
+	<section>
+	<div class="section-label">The idea</div>
+	<h2>The old rule is incomplete.</h2>
+	<p>
       Good, quick, and cheap really can pull against one another.
       But shorter feedback loops, shared understanding, and fewer handoffs
       can move all three in the right direction.
-    </p>
+	</p>
 
-    <div class="tradeoff-diagram">
-      <svg viewBox="0 0 920 410"
+	<div class="tradeoff-diagram">
+		<svg viewBox="0 0 920 410"
            role="img"
            aria-labelledby="tradeoffTitle tradeoffDesc">
         <title id="tradeoffTitle">
@@ -741,321 +176,321 @@ main {
         <circle cx="780" cy="280" r="14" class="positive-mark"/>
         <text x="780" y="280" class="relation-text positive-text">+</text>
       </svg>
-    </div>
+	</div>
 
-    <p class="diagram-note">
+	<p class="diagram-note">
       Building together does not make the tradeoffs disappear.
       It helps move them in the right direction.
-    </p>
-  </section>
+	</p>
+	</section>
 
-  <section>
-    <div class="section-label">The ecosystem</div>
-    <h2>One project, several useful places to work</h2>
-    <p>
+	<section>
+	<div class="section-label">The ecosystem</div>
+	<h2>One project, several useful places to work</h2>
+	<p>
       FORGE tools share a simple project format, so a small codebase can move
       between an LLM conversation, the browser IDE, Git, and your local machine.
-    </p>
+	</p>
 
-    <div class="ecosystem">
-      <div class="eco-node">
-        <div class="eco-node-icon">🤖</div>
-        <div class="eco-node-label">Your LLM</div>
-        <div class="eco-node-sub">Think &amp; write</div>
-      </div>
-      <div class="eco-arrow">→</div>
-      <div class="eco-node">
-        <div class="eco-node-icon">🛠️</div>
-        <div class="eco-node-label">FORGE CODE</div>
-        <div class="eco-node-sub">Apply &amp; test</div>
-      </div>
-      <div class="eco-arrow">→</div>
-      <div class="eco-node">
-        <div class="eco-node-icon">🔥</div>
-        <div class="eco-node-label">FORGE IDE</div>
-        <div class="eco-node-sub">Edit &amp; share</div>
-      </div>
-      <div class="eco-arrow">→</div>
-      <div class="eco-node">
-        <div class="eco-node-icon">⚙️</div>
-        <div class="eco-node-label">FORGE CLI</div>
-        <div class="eco-node-sub">Work locally</div>
-      </div>
-      <div class="eco-arrow">→</div>
-      <div class="eco-node">
-        <div class="eco-node-icon">🌿</div>
-        <div class="eco-node-label">Git</div>
-        <div class="eco-node-sub">Collaborate</div>
-      </div>
-    </div>
+	<div class="ecosystem">
+		<div class="eco-node">
+		<div class="eco-node-icon">🤖</div>
+		<div class="eco-node-label">Your LLM</div>
+		<div class="eco-node-sub">Think &amp; write</div>
+		</div>
+		<div class="eco-arrow">→</div>
+		<div class="eco-node">
+		<div class="eco-node-icon">🛠️</div>
+		<div class="eco-node-label">FORGE CODE</div>
+		<div class="eco-node-sub">Apply &amp; test</div>
+		</div>
+		<div class="eco-arrow">→</div>
+		<div class="eco-node">
+		<div class="eco-node-icon">🔥</div>
+		<div class="eco-node-label">FORGE IDE</div>
+		<div class="eco-node-sub">Edit &amp; share</div>
+		</div>
+		<div class="eco-arrow">→</div>
+		<div class="eco-node">
+		<div class="eco-node-icon">⚙️</div>
+		<div class="eco-node-label">FORGE CLI</div>
+		<div class="eco-node-sub">Work locally</div>
+		</div>
+		<div class="eco-arrow">→</div>
+		<div class="eco-node">
+		<div class="eco-node-icon">🌿</div>
+		<div class="eco-node-label">Git</div>
+		<div class="eco-node-sub">Collaborate</div>
+		</div>
+	</div>
 
-    <div class="tip">
-      <strong>Start small.</strong>
+	<div class="tip">
+		<strong>Start small.</strong>
       An LLM, FORGE Code, and FORGE IDE are enough for the basic loop.
       CLI and Git workflows are there when the project needs to move farther.
-    </div>
-  </section>
+	</div>
+	</section>
 
-  <section id="getting-started">
-    <div class="section-label">Getting started</div>
-    <h2>From conversation to working app</h2>
-    <p>
+	<section id="getting-started">
+	<div class="section-label">Getting started</div>
+	<h2>From conversation to working app</h2>
+	<p>
       FORGE Code works with supported web LLM interfaces rather than one
       particular model. The interface may vary; the workflow stays simple.
-    </p>
+	</p>
 
-    <div class="phase">
-      <div class="phase-header">
-        <div class="phase-number">1</div>
-        <div>
-          <div class="phase-title">Add FORGE Code</div>
-          <div class="phase-subtitle">
+	<div class="phase">
+		<div class="phase-header">
+		<div class="phase-number">1</div>
+		<div>
+			<div class="phase-title">Add FORGE Code</div>
+			<div class="phase-subtitle">
             The bookmarklet gives an LLM conversation a project workspace
-          </div>
-        </div>
-      </div>
+			</div>
+		</div>
+		</div>
 
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <div class="step-title">Drag FORGE Code to your bookmarks bar</div>
-            <div class="step-desc">
+		<div class="steps">
+		<div class="step">
+			<div class="step-num">1</div>
+			<div class="step-body">
+			<div class="step-title">Drag FORGE Code to your bookmarks bar</div>
+			<div class="step-desc">
               Show the bookmarks bar if needed, then drag the button below onto it.
-            </div>
-            <div class="bookmarklet-zone">
-              <div class="bookmarklet-zone-label">👇 Drag this to your bookmarks bar</div>
-              <div id="bookmarkletTarget">
-                <div class="bookmarklet-loading">Loading bookmarklet...</div>
-              </div>
-            </div>
-            <div class="step-note">
+			</div>
+			<div class="bookmarklet-zone">
+				<div class="bookmarklet-zone-label">👇 Drag this to your bookmarks bar</div>
+				<div id="bookmarkletTarget">
+				<div class="bookmarklet-loading">Loading bookmarklet...</div>
+				</div>
+			</div>
+			<div class="step-note">
               See the <a href="bookmarklets.html">Bookmarklets page →</a>
               for other browser tools.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+			</div>
+			</div>
+		</div>
+		</div>
+	</div>
 
-    <div class="phase">
-      <div class="phase-header">
-        <div class="phase-number">2</div>
-        <div>
-          <div class="phase-title">Build with an LLM</div>
-          <div class="phase-subtitle">Ask, apply, inspect, and repeat</div>
-        </div>
-      </div>
+	<div class="phase">
+		<div class="phase-header">
+		<div class="phase-number">2</div>
+		<div>
+			<div class="phase-title">Build with an LLM</div>
+			<div class="phase-subtitle">Ask, apply, inspect, and repeat</div>
+		</div>
+		</div>
 
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <div class="step-title">Open a supported LLM and launch FORGE Code</div>
-            <div class="step-desc">
+		<div class="steps">
+		<div class="step">
+			<div class="step-num">2</div>
+			<div class="step-body">
+			<div class="step-title">Open a supported LLM and launch FORGE Code</div>
+			<div class="step-desc">
               Start with a normal coding request. FORGE Code supplies the protocol
               the model uses to work with the browser-side project.
-            </div>
-          </div>
-        </div>
+			</div>
+			</div>
+		</div>
 
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <div class="step-title">Apply the model's steps</div>
-            <div class="step-desc">
+		<div class="step">
+			<div class="step-num">3</div>
+			<div class="step-body">
+			<div class="step-title">Apply the model's steps</div>
+			<div class="step-desc">
               FORGE Code parses the response, shows what will change, and applies
               the operations to its virtual file system. You stay in the loop.
-            </div>
-          </div>
-        </div>
+			</div>
+			</div>
+		</div>
 
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-body">
-            <div class="step-title">Open the project in FORGE IDE</div>
-            <div class="step-desc">
+		<div class="step">
+			<div class="step-num">4</div>
+			<div class="step-body">
+			<div class="step-title">Open the project in FORGE IDE</div>
+			<div class="step-desc">
               Move into the IDE when you want a fuller file browser, editor,
               preview, diagnostics, sharing tools, or repository workflows.
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+			</div>
+			</div>
+		</div>
+		</div>
+	</div>
 
-    <div class="phase">
-      <div class="phase-header">
-        <div class="phase-number">3</div>
-        <div>
-          <div class="phase-title">Share or move the project</div>
-          <div class="phase-subtitle">Choose the boundary that fits the work</div>
-        </div>
-      </div>
+	<div class="phase">
+		<div class="phase-header">
+		<div class="phase-number">3</div>
+		<div>
+			<div class="phase-title">Share or move the project</div>
+			<div class="phase-subtitle">Choose the boundary that fits the work</div>
+		</div>
+		</div>
 
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">5</div>
-          <div class="step-body">
-            <div class="step-title">Share from the IDE</div>
-            <div class="step-desc">
+		<div class="steps">
+		<div class="step">
+			<div class="step-num">5</div>
+			<div class="step-body">
+			<div class="step-title">Share from the IDE</div>
+			<div class="step-desc">
               A Long Link keeps the compressed project in the URL fragment.
               Server-backed sharing creates a compact link. Where enabled,
               Managed or Named Shares can provide a stable address that can
               be updated later.
-            </div>
-          </div>
-        </div>
+			</div>
+			</div>
+		</div>
 
-        <div class="step">
-          <div class="step-num">6</div>
-          <div class="step-body">
-            <div class="step-title">Move local when you need to</div>
-            <div class="step-desc">
+		<div class="step">
+			<div class="step-num">6</div>
+			<div class="step-body">
+			<div class="step-title">Move local when you need to</div>
+			<div class="step-desc">
               FORGE CLI converts between a local directory and the same FORGE JSON
               used by the browser tools. Git integrations can take the project farther.
-            </div>
-          </div>
-        </div>
-      </div>
+			</div>
+			</div>
+		</div>
+		</div>
 
-      <div class="cli-workflow" style="margin-top:20px;">
-        <div class="cli-card">
-          <div class="cli-card-title">📥 Browser → local</div>
-          <div class="cli-card-desc">
+		<div class="cli-workflow" style="margin-top:20px;">
+		<div class="cli-card">
+			<div class="cli-card-title">📥 Browser → local</div>
+			<div class="cli-card-desc">
             Export or copy the project, then use <code>forge in</code>
             from the separate FORGE CLI project.
-          </div>
-        </div>
-        <div class="cli-card">
-          <div class="cli-card-title">📤 Local → browser</div>
-          <div class="cli-card-desc">
+			</div>
+		</div>
+		<div class="cli-card">
+			<div class="cli-card-title">📤 Local → browser</div>
+			<div class="cli-card-desc">
             Use <code>forge out</code>, then paste the project into
             FORGE IDE or FORGE Code.
-          </div>
-        </div>
-      </div>
-    </div>
+			</div>
+		</div>
+		</div>
+	</div>
 
-    <div class="tip" style="margin:0 0 32px; border-left-color:var(--gold);">
-      <strong>🚀 See what others have built.</strong>
+	<div class="tip" style="margin:0 0 32px; border-left-color:var(--gold);">
+		<strong>🚀 See what others have built.</strong>
       The <a href="showcase/index.html" target="_blank">FORGE Showcase</a>
       contains projects built with the same small-project workflow.
-    </div>
-  </section>
+	</div>
+	</section>
 
-  <section id="faq-section">
-    <div class="section-label">FAQ</div>
-    <h2>Common questions</h2>
+	<section id="faq-section">
+	<div class="section-label">FAQ</div>
+	<h2>Common questions</h2>
 
-    <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
+	<div class="faq-list">
+		<div class="faq-item">
+		<button class="faq-question" onclick="toggleFaq(this)">
           What works well in FORGE IDE?
-          <span class="faq-chevron">▼</span>
-        </button>
-        <div class="faq-answer">
+			<span class="faq-chevron">▼</span>
+		</button>
+		<div class="faq-answer">
           Browser-based HTML, CSS, and JavaScript projects are the natural fit.
           The IDE can store and edit other text files too, but its live preview
           executes browser code rather than local Python, R, or other runtimes.
-        </div>
-      </div>
+		</div>
+		</div>
 
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
+		<div class="faq-item">
+		<button class="faq-question" onclick="toggleFaq(this)">
           Can a preview call a REST API?
-          <span class="faq-chevron">▼</span>
-        </button>
-        <div class="faq-answer">
+			<span class="faq-chevron">▼</span>
+		</button>
+		<div class="faq-answer">
           Yes, when the API permits browser requests from the FORGE deployment.
           Normal browser rules such as CORS still apply.
           Try the
-          <a href="index.html?loadExample=rest-api" target="_blank">openFDA example →</a>
-        </div>
-      </div>
+			<a href="index.html?loadExample=rest-api" target="_blank">openFDA example →</a>
+		</div>
+		</div>
 
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
+		<div class="faq-item">
+		<button class="faq-question" onclick="toggleFaq(this)">
           Where is my project stored?
-          <span class="faq-chevron">▼</span>
-        </button>
-        <div class="faq-answer">
+			<span class="faq-chevron">▼</span>
+		</button>
+		<div class="faq-answer">
           Editing and previewing use a browser-side virtual file system.
           A Long Link embeds the compressed project in the URL fragment.
           Server-backed Short or Managed Shares intentionally store project data
           on the configured FORGE server.
-        </div>
-      </div>
+		</div>
+		</div>
 
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
+		<div class="faq-item">
+		<button class="faq-question" onclick="toggleFaq(this)">
           What's the difference between FORGE Code and FORGE IDE?
-          <span class="faq-chevron">▼</span>
-        </button>
-        <div class="faq-answer">
-          <strong>FORGE Code</strong> lives with the LLM conversation and is optimized
+			<span class="faq-chevron">▼</span>
+		</button>
+		<div class="faq-answer">
+			<strong>FORGE Code</strong> lives with the LLM conversation and is optimized
           for the fast ask → apply → inspect loop.
-          <br><br>
-          <strong>FORGE IDE</strong> is the fuller browser development environment:
+			<br><br>
+			<strong>FORGE IDE</strong> is the fuller browser development environment:
           files, editing, preview, diagnostics, sharing, and repository workflows.
           They use the same project model so moving between them is intentionally easy.
-        </div>
-      </div>
+		</div>
+		</div>
 
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
+		<div class="faq-item">
+		<button class="faq-question" onclick="toggleFaq(this)">
           Something isn't working. Where do I get help?
-          <span class="faq-chevron">▼</span>
-        </button>
-        <div class="faq-answer">
+			<span class="faq-chevron">▼</span>
+		</button>
+		<div class="faq-answer">
           Use <strong>Contact</strong> or <strong>Report</strong> in the IDE,
           check the
-          <a href="#" data-forge-repository-link target="_blank">source repository</a>,
+			<a href="#" data-forge-repository-link target="_blank">source repository</a>,
           or <a href="#" data-forge-contact-link>email FORGE</a>.
-        </div>
-      </div>
-    </div>
-  </section>
+		</div>
+		</div>
+	</div>
+	</section>
 
-  <section>
-    <div class="section-label">Resources</div>
-    <h2>More to explore</h2>
-    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:8px;">
-      <a href="index.html" class="cli-card" style="text-decoration:none; display:block;">
-        <div style="font-size:1.5em; margin-bottom:6px;">🔥</div>
-        <div class="cli-card-title">FORGE IDE</div>
-        <div class="cli-card-desc">Open the development environment</div>
-      </a>
-      <a href="showcase/index.html" class="cli-card" style="text-decoration:none; display:block;">
-        <div style="font-size:1.5em; margin-bottom:6px;">🚀</div>
-        <div class="cli-card-title">Showcase</div>
-        <div class="cli-card-desc">Browse projects built with FORGE</div>
-      </a>
-      <a href="bookmarklets.html" class="cli-card" style="text-decoration:none; display:block;">
-        <div style="font-size:1.5em; margin-bottom:6px;">🔖</div>
-        <div class="cli-card-title">Bookmarklets</div>
-        <div class="cli-card-desc">Browser tools including FORGE Code</div>
-      </a>
-      <a href="#" data-forge-repository-link target="_blank"
+	<section>
+	<div class="section-label">Resources</div>
+	<h2>More to explore</h2>
+	<div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:8px;">
+		<a href="index.html" class="cli-card" style="text-decoration:none; display:block;">
+		<div style="font-size:1.5em; margin-bottom:6px;">🔥</div>
+		<div class="cli-card-title">FORGE IDE</div>
+		<div class="cli-card-desc">Open the development environment</div>
+		</a>
+		<a href="showcase/index.html" class="cli-card" style="text-decoration:none; display:block;">
+		<div style="font-size:1.5em; margin-bottom:6px;">🚀</div>
+		<div class="cli-card-title">Showcase</div>
+		<div class="cli-card-desc">Browse projects built with FORGE</div>
+		</a>
+		<a href="bookmarklets.html" class="cli-card" style="text-decoration:none; display:block;">
+		<div style="font-size:1.5em; margin-bottom:6px;">🔖</div>
+		<div class="cli-card-title">Bookmarklets</div>
+		<div class="cli-card-desc">Browser tools including FORGE Code</div>
+		</a>
+		<a href="#" data-forge-repository-link target="_blank"
          class="cli-card" style="text-decoration:none; display:block;">
-        <div style="font-size:1.5em; margin-bottom:6px;">🌿</div>
-        <div class="cli-card-title">Source Repository</div>
-        <div class="cli-card-desc">Source code, issues, and design notes</div>
-      </a>
-    </div>
-  </section>
+		<div style="font-size:1.5em; margin-bottom:6px;">🌿</div>
+		<div class="cli-card-title">Source Repository</div>
+		<div class="cli-card-desc">Source code, issues, and design notes</div>
+		</a>
+	</div>
+	</section>
 
 </main>
 
 <!-- Footer -->
 <footer class="page-footer">
-  <div class="footer-links">
-    <a href="index.html">IDE</a>
-    <a href="showcase/index.html">Showcase</a>
-    <a href="bookmarklets.html">Bookmarklets</a>
-    <a href="bookmarklet_maker.html">Bookmarklet Maker</a>
-    <a href="#" data-forge-repository-link target="_blank">GitLab ↗</a>
-  </div>
-  <div id="footerVersion">FDA FORGE IDE</div>
+	<div class="footer-links">
+	<a href="index.html">IDE</a>
+	<a href="showcase/index.html">Showcase</a>
+	<a href="bookmarklets.html">Bookmarklets</a>
+	<a href="bookmarklet_maker.html">Bookmarklet Maker</a>
+	<a href="#" data-forge-repository-link target="_blank">GitLab ↗</a>
+	</div>
+	<div id="footerVersion">FDA FORGE IDE</div>
 </footer>
 
 <script src="forge-version.js"></script>

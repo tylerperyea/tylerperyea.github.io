@@ -433,11 +433,17 @@ async function pasteProjectFromClipboard() {
         console.error('pasteProjectFromClipboard error:', e);
     }
 }
+let runtimeProjectLoadId = null;
+let previewRenderSequence = 0;
+
 function loadProjectFromParsed(
     parsed,
     { preserveUrl = false, managedShareMetadata = null, merge = false } = {}
 ) {
     try {
+        // Invalidate an older render even when this import has no preview entry.
+        previewRenderSequence++;
+        runtimeProjectLoadId = null;
         if (!preserveUrl && !merge && !document.documentElement.classList.contains('initializing')) {
             window.history.replaceState({}, '', window.location.pathname);
         }
@@ -456,6 +462,9 @@ function loadProjectFromParsed(
         if (loadedCount === 0) {
             toast.error('No valid files found in project JSON');
             return;
+        }
+        if (!merge && typeof parsed.forgeRuntimeLoadId === 'string') {
+            runtimeProjectLoadId = parsed.forgeRuntimeLoadId;
         }
         setCurrentManagedShareMetadata(managedShareMetadata);
         if (!getURLParam('namedShare')) currentNamedShareMetadata = null;
@@ -3360,7 +3369,7 @@ updateProjectTitleDisplay();
 document.addEventListener('input', (e) => {
     if (e.target && e.target.id === 'editorTextarea') {
         if (currentEditingFile && !ForgeEditor.isReady()) {
-            hasUnsavedChanges = (e.target.value !== originalContent);
+            trackEditorChange(e.target.value);
         }
     }
 });
@@ -3380,10 +3389,7 @@ function openUnsavedModal(fileName, callback) {
 }
 unsavedSaveBtn.addEventListener('click', () => {
     if (currentEditingFile) {
-        const newContent = editorTextarea.value;
-        vfs.addFile(currentEditingFile, newContent);
-        hasUnsavedChanges = false;
-        originalContent = newContent;
+        commitCurrentEditorContent();
         updateFileList();
         toast.success('File saved');
     }
@@ -3395,7 +3401,13 @@ unsavedSaveBtn.addEventListener('click', () => {
     }
 });
 unsavedDiscardBtn.addEventListener('click', () => {
-    hasUnsavedChanges = false;
+    if (currentEditingFile) {
+        originalContent = vfs.getFile(currentEditingFile) || '';
+        if (ForgeEditor.isReady()) ForgeEditor.setValue(originalContent, currentEditingFile);
+        else editorTextarea.value = originalContent;
+        tabContentCache.delete(currentEditingFile);
+        trackEditorChange(originalContent);
+    }
     ForgeModal.close('unsavedModal');
     if (pendingNavigation) {
         const navigate = pendingNavigation;
@@ -3871,9 +3883,46 @@ function deleteFile(){
         window.ForgeFileMove.deleteItems([{ path: currentEditingFile, type: 'file' }]);
     }
 }
+function editorText(text) {
+    return text.replace(/\r\n?/g, '\n');
+}
+
+function restoreEditorEndings(original, edited) {
+    if (!original.includes('\r') || original === edited) return edited;
+    const before = editorText(original);
+    const after = editorText(edited);
+    if (before === after) return original;
+
+    const oldLines = before.split('\n');
+    const lines = after.split('\n');
+    const endings = original.match(/\r\n|\r|\n/g);
+    let head = 0;
+    while (head < oldLines.length && head < lines.length &&
+           oldLines[head] === lines[head]) head++;
+    let tail = 0;
+    while (tail < Math.min(oldLines.length, lines.length) - head &&
+           oldLines[oldLines.length - 1 - tail] === lines[lines.length - 1 - tail]) tail++;
+
+    return lines.map((line, i) => {
+        if (i === lines.length - 1) return line;
+        const oldIndex = i >= lines.length - tail ? i + oldLines.length - lines.length : i;
+        const nearby = endings[Math.max(0, head - 1)] || endings[0];
+        const inserted = i >= head && i < lines.length - tail && i >= oldLines.length - tail;
+        return line + (inserted ? nearby : endings[oldIndex] || nearby);
+    }).join('');
+}
+
+function trackEditorChange(content) {
+    if (!currentEditingFile) return;
+    hasUnsavedChanges = content !== originalContent && editorText(content) !== editorText(originalContent);
+    tabUnsavedMap.set(currentEditingFile, hasUnsavedChanges);
+    window.forgePanels?.setTabUnsaved(currentEditingFile, hasUnsavedChanges, content);
+}
 function commitCurrentEditorContent(){
-    const newContent = ForgeEditor.isReady() ? ForgeEditor.getValue() : editorTextarea.value;
-    vfs.addFile(currentEditingFile, newContent);
+    const edited = ForgeEditor.isReady() ? ForgeEditor.getValue() : editorTextarea.value;
+    const newContent = restoreEditorEndings(originalContent, edited);
+    vfs.addFile(currentEditingFile, newContent, vfs.getMeta(currentEditingFile));
+    updateFileBrowser();
     originalContent = newContent;
     hasUnsavedChanges = false;
     tabUnsavedMap.set(currentEditingFile, false);
@@ -5875,6 +5924,7 @@ function commitPreviewFrame(
     }
     updateBrowserTitle();
     const replacement = frameEl.cloneNode(false);
+    delete replacement.dataset.forgeRuntimeReady;
     previewSourceRanges[replacement.id] =
         indexPreviewSources(
             html,
@@ -7929,6 +7979,8 @@ return pending;
 // Render into the preview frame.
 let previewRenderWaitingForPanels = false;
 async function renderPage(path) {
+    const sequence = ++previewRenderSequence;
+    const loadId = runtimeProjectLoadId;
     const previewLocation = splitPreviewLocation(path);
     const filePath = vfs.resolveDirectoryIndex(previewLocation.path);
     currentPath = filePath;
@@ -7960,12 +8012,15 @@ async function renderPage(path) {
             'display:flex;position:absolute;inset:0;width:100%;height:100%';
     }
     loadText.textContent = 'Processing project…';
-    await new Promise(r=>requestAnimationFrame(()=>setTimeout(r)));
+    // Runtime loads must progress even when the IDE tab receives no animation frames.
+    if (!loadId) await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve)));
+    if (sequence !== previewRenderSequence) return;
     html = processor.process(html, filePath);
     const titleMatch = html.match(/<title[^>]*>(.*?)<\/title>/i);
     const pageTitle = titleMatch ? titleMatch[1] : null;
     loadText.textContent = 'Resolving files…';
     html = await inlineVfsMisses(html);
+    if (sequence !== previewRenderSequence) return;
     loadText.textContent = 'Starting app…';
     html = injectPreviewHead(
         html,
@@ -7978,7 +8033,13 @@ async function renderPage(path) {
         filePath,
         sourceHtml
     );
+    if (!nextFrame) return;
     nextFrame.onload = () => {
+        if (sequence !== previewRenderSequence || byId('previewFrame') !== nextFrame) return;
+        if (loadId) {
+            nextFrame.dataset.forgeRuntimeReady = loadId;
+            window.dispatchEvent(new Event('forge-runtime-preview-ready'));
+        }
         loading.removeAttribute('style');
         document.body.prepend(loading);
         document.body.classList.remove('loading-fullscreen');
@@ -8402,14 +8463,7 @@ window.addEventListener('load', async () => {
     const ta = byId('editorTextarea');
     if (ta && typeof ForgeEditor !== 'undefined') {
       ForgeEditor.init(ta);
-      ForgeEditor.onChange((newValue) => {
-        if (currentEditingFile) {
-          const dirty = (newValue !== originalContent);
-          hasUnsavedChanges = dirty;
-          tabUnsavedMap.set(currentEditingFile, dirty);
-          if (window.forgePanels) window.forgePanels.setTabUnsaved(currentEditingFile, dirty);
-        }
-      });
+      ForgeEditor.onChange(trackEditorChange);
     }
   }, 300);
   // Parse &context= URL param and show overlay if present

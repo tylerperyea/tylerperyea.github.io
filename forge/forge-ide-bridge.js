@@ -532,14 +532,55 @@
       drainPreviewEvalQueue();
     });
   }
+  function readyProjectFrame(loadId) {
+    const frame = $('#previewFrame');
+    return typeof runtimeProjectLoadId !== 'undefined' &&
+      runtimeProjectLoadId === loadId && frame?.dataset.forgeRuntimeReady === loadId &&
+      frame.contentWindow ? frame : null;
+  }
+
+  function waitForProjectFrame(loadId, deadline) {
+    return new Promise(resolve => {
+      function finish(frame) {
+        clearTimeout(timer);
+        window.removeEventListener('forge-runtime-preview-ready', check);
+        resolve(frame);
+      }
+      function check() {
+        const frame = readyProjectFrame(loadId);
+        if (frame) finish(frame);
+      }
+      const timer = setTimeout(() => finish(null), Math.max(0, deadline - Date.now()));
+      window.addEventListener('forge-runtime-preview-ready', check);
+      check();
+    });
+  }
+
   async function runPreviewEval(msg, reply) {
     const nonce = msg.nonce || null;
+    const loadId = msg.loadId;
+    let frame;
+    if (loadId !== undefined) {
+      const deadline = Math.min(Number.isFinite(msg.deadline) ? msg.deadline : Infinity,
+        Date.now() + 15000);
+      if (typeof loadId === 'string' && loadId && Date.now() < deadline) {
+        frame = readyProjectFrame(loadId) || await waitForProjectFrame(loadId, deadline);
+      }
+      if (!frame || frame !== readyProjectFrame(loadId) || Date.now() >= deadline) {
+        reply({
+          type: 'forge-bridge-preview-eval-response', nonce, loadId, success: false,
+          result: null, console: [],
+          error: { name: 'TimeoutError', message: 'Requested project preview was not ready before dispatch.' }
+        });
+        return;
+      }
+    }
     const all = msg.captureConsole === 'all';
     const history = all ? previewConsoleHistory.slice() : [];
     if (msg.code == null) {
       reply({
         type: 'forge-bridge-preview-eval-response',
-        nonce,
+        nonce, loadId,
         success: true,
         result: null,
         console: history,
@@ -547,7 +588,7 @@
       });
       return;
     }
-    const frame = $('#previewFrame');
+    frame = frame || $('#previewFrame');
     if (!frame || !frame.contentWindow) {
       reply({
         type: 'forge-bridge-preview-eval-response',
@@ -618,7 +659,7 @@
     });
     reply({
       type: 'forge-bridge-preview-eval-response',
-      nonce,
+      nonce, loadId,
       success: !outcome.error,
       result: outcome.result,
       console: history.concat(captured),

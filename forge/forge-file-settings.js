@@ -1,10 +1,6 @@
-// Forge File Settings Panel
-// Handles per-file metadata editing and writes back to VFS + .forgeconfig
 
-/**
- * Open the settings panel for a given file path.
- * Replaces the editor area content with the settings UI.
- */
+
+
 function openFileSettings(path) {
     currentEditingFile = path;
     currentViewMode = 'settings';
@@ -158,9 +154,7 @@ function getFetchModeLabel() {
     return 'Using server-side proxy';
 }
 
-/**
- * Save the settings panel values back to VFS and .forgeconfig
- */
+
 function saveFileSettings(path) {
     const description = document.getElementById('sf-description')?.value.trim() || null;
     const url = document.getElementById('sf-url')?.value.trim() || null;
@@ -186,9 +180,7 @@ function saveFileSettings(path) {
     showToast('File settings saved', 'success');
 }
 
-/**
- * Add a path to .forgeignore in the VFS (creates the file if needed)
- */
+
 function addToForgeIgnore(path) {
     const ignorePath = '/.forgeignore';
     let content = vfs.getFile(ignorePath) || '';
@@ -209,9 +201,7 @@ function addToForgeIgnore(path) {
     showToast(`Added ${pattern} to .forgeignore`, 'success');
 }
 
-/**
- * Write all per-file metadata back to .forgeconfig in the VFS
- */
+
 function writeForgeConfig() {
     const document = readForgeConfigDocument();
 
