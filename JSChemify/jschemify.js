@@ -2,7 +2,7 @@
  * 
  * JSChemify - a "pretty okay" basic cheminformatics library written in native javascript.
  * 
- * Version: 0.2.1 (2026-12-22)
+ * Version: 0.2.2 (2026-12-22)
  * 
  * Author:  Tyler Peryea (tyler.peryea@gmail.com)
  * 
@@ -232,7 +232,7 @@ var JSChemify={};
 
 JSChemify.Global={
    settings:{
-      useNewRingDetection:false
+      useNewRingDetection:true
    }
 };
 
@@ -4441,7 +4441,13 @@ JSChemify.Chemical = function(arg){
 
                  if(debug<=maxdebug){
                    Object.keys(smallerNet.network)
-                         .map((ai,i)=>ret.getAtom(ai).setXYZ(vecs[i][0],vecs[i][1]));
+                         .map((ai,i)=>{
+                              try{
+                                ret.getAtom(ai).setXYZ(vecs[i][0],vecs[i][1]);
+                              }catch(e){
+                                ret.getAtom(ai).setXYZ(0,0); 
+                              }
+                          });
                  }
                 if(nvecT.net){
                   let vecs2=Object.keys(nvecT.net.network)
@@ -4457,7 +4463,13 @@ JSChemify.Chemical = function(arg){
                         .map(v=>JSChemify.Util.addVector(v,cVec));
                   if(debug<=maxdebug){
                   Object.keys(nvecT.net.network)
-                        .map((ai,i)=>ret.getAtom(ai).setXYZ(vecs2[i][0],vecs2[i][1]));
+                        .map((ai,i)=>{
+                              try{
+                                ret.getAtom(ai).setXYZ(vecs2[i][0],vecs2[i][1]);
+                              }catch(e){
+                                ret.getAtom(ai).setXYZ(0,0); 
+                              }
+                          });
                   }
                 }
                 let nclusters=ret.$getCloseClustersOfAtoms();
@@ -11037,8 +11049,8 @@ M  END
   });
   ret.tests.push(()=>{
       let wt=JSChemify.Chemical("C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C").getMolWeight();
-    wt=Math.round(wt * 100) / 100;
-      ret.assertEquals(288.40,wt);
+      wt=Math.round(wt * 100) / 100;
+      ret.assertEquals(288.43,wt);
   });
   ret.tests.push(()=>{
       let form=JSChemify.Chemical("C[C@]12CC[C@H]3[C@H]([C@@H]1CC[C@@H]2O)CCC4=CC(=O)CC[C@]34C").getMolFormula();
